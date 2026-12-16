@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="GitHub Copilot app、Azure Logic Apps 自律エージェント ワークフロー、Microsoft Agent Framework × Foundry Hosted Agent を実践的に学べるハンズオン資料集ポータルです。">
+<title>Azure &amp; GitHub ハンズオン資料集｜Hands-on Labs Portal</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-2: #f6f8fa;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --border: #d1d9e0;
+  --accent: #0f6cbd;
+  --accent-hover: #0b5394;
+  --accent-soft: #eaf3fc;
+  --purple: #6b4fb0;
+  --purple-soft: #f4effc;
+  --teal: #0d7662;
+  --teal-soft: #e9f6f2;
+  --gh: #24292f;
+  --gh-soft: #eef1f4;
+  --warn: #9a6700;
+  --warn-soft: #fff8e1;
+  --hero-1: #0f294a;
+  --hero-2: #0f6cbd;
+  --hero-3: #5c2d91;
+  --shadow: 0 1px 2px rgba(31, 35, 40, .05), 0 8px 24px rgba(31, 35, 40, .06);
+  --shadow-hover: 0 4px 12px rgba(31, 35, 40, .08), 0 14px 32px rgba(15, 108, 189, .12);
+  --radius: 16px;
+  --max: 72rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #151b23;
+    --surface-2: #1c232d;
+    --fg: #e6edf3;
+    --muted: #9198a1;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --accent-hover: #79b8ff;
+    --accent-soft: #132a47;
+    --purple: #c1a3f0;
+    --purple-soft: #261d3a;
+    --teal: #4fd1b0;
+    --teal-soft: #122b27;
+    --gh: #c9d1d9;
+    --gh-soft: #222a35;
+    --warn: #d29922;
+    --warn-soft: #2e2410;
+    --hero-1: #081526;
+    --hero-2: #0c4a82;
+    --hero-3: #42206d;
+    --shadow: none;
+    --shadow-hover: 0 0 0 1px var(--accent);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  line-break: strict;
+  text-align: start;
+}
+a { color: var(--accent); text-decoration: none; text-underline-offset: 3px; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Mono CJK JP", monospace;
+  font-size: .88em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: .08em .4em;
+  border-radius: 6px;
+}
+
+.page {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--hero-1) 0%, var(--hero-2) 55%, var(--hero-3) 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 2.75rem 2.4rem 2.3rem;
+  margin-block-end: 1.75rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero .eyebrow {
+  letter-spacing: .14em;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: .88;
+  margin: 0 0 .55rem;
+}
+.hero h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+  line-height: 1.3;
+  margin: 0 0 .75rem;
+}
+.hero .lead {
+  font-size: 1.04rem;
+  opacity: .95;
+  max-width: 52rem;
+  margin: 0 0 1.4rem;
+}
+.hero-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem;
+}
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hero-chips li {
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  padding: .22rem .85rem;
+  font-size: .84rem;
+}
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .36);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: .88rem;
+  padding: .4rem .95rem;
+  border-radius: 999px;
+  transition: background .15s ease;
+}
+.repo-link:hover {
+  background: rgba(255, 255, 255, .26);
+  text-decoration: none;
+}
+
+/* Section headings */
+.sec-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 2.2rem 0 1rem;
+}
+.sec-title h2 {
+  font-size: 1.35rem;
+  margin: 0;
+  line-height: 1.35;
+}
+.sec-title span {
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+/* Cards Grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.45rem 1.35rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+}
+.card.t-github { border-block-start: 4px solid var(--purple); }
+.card.t-logicapps { border-block-start: 4px solid var(--accent); }
+.card.t-maf { border-block-start: 4px solid var(--teal); }
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-block-end: .75rem;
+}
+.badge {
+  display: inline-block;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: .16rem .65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.badge.purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple); }
+.badge.blue { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.badge.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal); }
+.duration {
+  font-size: .82rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .1rem .65rem;
+  white-space: nowrap;
+}
+
+.card h3 {
+  font-size: 1.18rem;
+  line-height: 1.42;
+  margin: 0 0 .65rem;
+}
+.card h3 a {
+  color: var(--fg);
+}
+.card h3 a:hover {
+  color: var(--accent);
+}
+.card-desc {
+  font-size: .93rem;
+  color: var(--muted);
+  margin: 0 0 .95rem;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .38rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.tech-tags li {
+  font-size: .76rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .12rem .52rem;
+  color: var(--fg);
+}
+
+.card-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .75rem .9rem;
+  margin-block-end: .85rem;
+  font-size: .87rem;
+}
+.card-box h4 {
+  margin: 0 0 .35rem;
+  font-size: .8rem;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.card-box ol, .card-box ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.card-box li {
+  margin-block: .18rem;
+  line-height: 1.55;
+}
+
+details.prereq {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .5rem .85rem;
+  margin-block-end: 1.1rem;
+  font-size: .86rem;
+  background: var(--surface);
+}
+details.prereq summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--fg);
+}
+details.prereq ul {
+  margin: .45rem 0 .15rem;
+  padding-inline-start: 1.2rem;
+  color: var(--muted);
+}
+details.prereq li { margin-block: .18rem; }
+
+.card-foot {
+  margin-block-start: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-block-start: .6rem;
+  border-block-start: 1px solid var(--border);
+}
+.updated {
+  font-size: .78rem;
+  color: var(--muted);
+}
+.btn-open {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: .88rem;
+  padding: .48rem 1rem;
+  border-radius: 9px;
+  white-space: nowrap;
+  transition: background .15s ease;
+}
+@media (prefers-color-scheme: dark) {
+  .btn-open { color: #0d1117; }
+}
+.btn-open:hover {
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+/* Comparison Table Panel */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow);
+  margin-block-end: 1.5rem;
+}
+.tbl-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+th, td {
+  text-align: start;
+  vertical-align: top;
+  padding: .65rem .75rem;
+  border-block-end: 1px solid var(--border);
+}
+thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  border-block-end: 2px solid var(--border);
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-block-end: 0; }
+tbody td:last-child { white-space: nowrap; }
+
+/* Callout / Notes */
+.notice {
+  background: var(--warn-soft);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--warn);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: .9rem;
+}
+.notice h3 {
+  margin: 0 0 .4rem;
+  font-size: .98rem;
+  color: var(--warn);
+}
+.notice ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.notice li { margin-block: .22rem; }
+
+footer {
+  margin-block-start: 2.4rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  font-size: .84rem;
+  color: var(--muted);
+}
+
+@media (max-width: 64rem) {
+  .cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 40rem) {
+  .page { padding: 1.1rem .9rem 3rem; }
+  .hero { padding: 1.75rem 1.3rem 1.5rem; border-radius: 16px; }
+  .panel, .card { padding: 1.2rem 1.1rem; }
+}
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .hero { background: none; color: #000; border: 2px solid #000; box-shadow: none; }
+  .hero-chips li, .repo-link { border-color: #666; color: #000; background: none; }
+  .card, .panel, .notice { box-shadow: none; break-inside: avoid; }
+  .cards { grid-template-columns: 1fr; }
+  details.prereq > ul { display: block; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <p class="eyebrow">Hands-on Labs Portal</p>
+    <h1>Azure &amp; GitHub ハンズオン資料集</h1>
+    <p class="lead">AI 開発エージェントによるソフトウェア開発から、ローコード業務ワークフロー連携、Python コードファーストでのマルチエージェント構築まで、手を動かしながら体系的に学べるハンズオンガイド一覧です。</p>
+    <div class="hero-bar">
+      <ul class="hero-chips">
+        <li>全 3 コース</li>
+        <li>単体 HTML・ブラウザ閲覧対応</li>
+        <li>ライト／ダークモード自動切替</li>
+      </ul>
+      <a class="repo-link" href="https://github.com/Yuichi-Ikeda/Azure-GitHub-Various-HOL" target="_blank" rel="noopener noreferrer">
+        GitHub リポジトリを見る ↗
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="sec-title">
+      <h2>ハンズオン一覧</h2>
+      <span>目的に合わせてどのコースからでも受講できます</span>
+    </div>
+
+    <div class="cards">
+      <!-- Card 1: GitHub Copilot app -->
+      <article class="card t-github">
+        <div class="card-meta">
+          <span class="badge purple">GitHub ｜ 基本操作編</span>
+          <span class="duration">約 120 分</span>
+        </div>
+        <h3><a href="./GitHub-Copilot-App-Handson.html">GitHub Copilot app ハンズオン</a></h3>
+        <p class="card-desc">デスクトップアプリ「GitHub Copilot app」で、エージェントへの作業依頼、変更のレビュー、プルリクエストの作成・マージ、並列セッションや自分流のカスタマイズまでを一通り体験します。</p>
+        <ul class="tech-tags" aria-label="主な技術要素">
+          <li>GitHub Copilot app</li>
+          <li>Interactive / Plan / Autopilot</li>
+          <li>Agent Merge</li>
+          <li>Instructions / Skills / MCP</li>
+        </ul>
+        <div class="card-box">
+          <h4>主な目次・演習ステップ</h4>
+          <ol>
+            <li><a href="./GitHub-Copilot-App-Handson.html#overview">概要・画面構成ツアー（Lab 0〜2）</a></li>
+            <li><a href="./GitHub-Copilot-App-Handson.html#lab3">Chats 要件整理・最初のセッション・PR 作成（Lab 3〜5）</a></li>
+            <li><a href="./GitHub-Copilot-App-Handson.html#lab6">Plan モード・並列実行・Issue 着手（Lab 6〜8）</a></li>
+            <li><a href="./GitHub-Copilot-App-Handson.html#lab9">カスタマイズ・Automations・Projects（Lab 9〜11）</a></li>
+          </ol>
+        </div>
+        <details class="prereq">
+          <summary>対象者・必要なものを確認</summary>
+          <ul>
+            <li><strong>所要時間</strong>：約 120 分（オプション演習 +20 分）</li>
+            <li><strong>対象</strong>：Git と GitHub の基本操作がわかる開発者・テックリード</li>
+            <li><strong>必要なもの</strong>：GitHub アカウント、Copilot プラン（または自前のモデルプロバイダー）、Git</li>
+          </ul>
+        </details>
+        <div class="card-foot">
+          <span class="updated">基準日：2026/12/07</span>
+          <a class="btn-open" href="./GitHub-Copilot-App-Handson.html">資料を開く →</a>
+        </div>
+      </article>
+
+      <!-- Card 2: Logic Apps x Foundry -->
+      <article class="card t-logicapps">
+        <div class="card-meta">
+          <span class="badge blue">Azure × ローコード連携</span>
+          <span class="duration">約 100 分</span>
+        </div>
+        <h3><a href="./LogicApps_AgentWorkflow_Handson.html">Logic Apps 自律エージェント ワークフロー × Microsoft Foundry</a></h3>
+        <p class="card-desc">問い合わせメール受信をトリガーに、Logic Apps（Standard）のエージェント アクションから Foundry の <code>routing-agent</code> を呼び出して分類。Switch 分岐先のサブエージェントがツールで返信案を送信します。</p>
+        <ul class="tech-tags" aria-label="主な技術要素">
+          <li>Azure Logic Apps (Standard)</li>
+          <li>自律エージェント ワークフロー</li>
+          <li>Microsoft Foundry</li>
+          <li>gpt-6-luna</li>
+          <li>宣言型プロンプト エージェント</li>
+        </ul>
+        <div class="card-box">
+          <h4>主な目次・演習ステップ</h4>
+          <ol>
+            <li><a href="./LogicApps_AgentWorkflow_Handson.html#prep">事前準備・Foundry 宣言型エージェント作成（Step 1）</a></li>
+            <li><a href="./LogicApps_AgentWorkflow_Handson.html#step2">Logic App (Standard) 作成とメールトリガー（Step 2〜3）</a></li>
+            <li><a href="./LogicApps_AgentWorkflow_Handson.html#step4">Routing 判定・Switch 分岐とツール送信（Step 4〜5）</a></li>
+            <li><a href="./LogicApps_AgentWorkflow_Handson.html#step6">テスト・エージェント ログ確認・本番運用（Step 6〜7）</a></li>
+          </ol>
+        </div>
+        <details class="prereq">
+          <summary>対象者・必要なものを確認</summary>
+          <ul>
+            <li><strong>所要時間</strong>：約 100 分（事前準備 約 10 分）</li>
+            <li><strong>対象</strong>：業務自動化・ローコードでの AI エージェント連携を学びたいエンジニア</li>
+            <li><strong>必要なもの</strong>：Azure サブスクリプション（RBAC 権限含む）、Microsoft Foundry プロジェクト（<code>gpt-6-luna</code> クォータ）、Microsoft 365 メールボックス、Azure Cloud Shell</li>
+          </ul>
+        </details>
+        <div class="card-foot">
+          <span class="updated">作成日：2026/12/16</span>
+          <a class="btn-open" href="./LogicApps_AgentWorkflow_Handson.html">資料を開く →</a>
+        </div>
+      </article>
+
+      <!-- Card 3: Microsoft Agent Framework x Hosted Agent -->
+      <article class="card t-maf">
+        <div class="card-meta">
+          <span class="badge teal">Azure × コードファースト (Python)</span>
+          <span class="duration">約 3 時間</span>
+        </div>
+        <h3><a href="./MAF_Hosted_Agent_Handson.html">Microsoft Agent Framework — Foundry Hosted Agent の作成とオーケストレーション</a></h3>
+        <p class="card-desc">架空企業のキャンペーン企画を題材に、Python 版 Microsoft Agent Framework でエージェントを構築し、Foundry Hosted Agent としてデプロイ。さらに複数エージェント連携とオーケストレーター自体の Hosted 化まで実践します。</p>
+        <ul class="tech-tags" aria-label="主な技術要素">
+          <li>Microsoft Agent Framework</li>
+          <li>Foundry Hosted Agent</li>
+          <li>Python 3.13</li>
+          <li>Responses API</li>
+          <li>azd + Foundry 拡張</li>
+          <li>gpt-6-luna</li>
+        </ul>
+        <div class="card-box">
+          <h4>主な目次・演習ステップ</h4>
+          <ol>
+            <li><a href="./MAF_Hosted_Agent_Handson.html#intro">基本概念・事前準備・リソース初期化（Lab 0〜1）</a></li>
+            <li><a href="./MAF_Hosted_Agent_Handson.html#lab2">ローカル実装・Hosted 化・Foundry デプロイ（Lab 2〜4）</a></li>
+            <li><a href="./MAF_Hosted_Agent_Handson.html#lab5">Sequential / Concurrent オーケストレーション（Lab 5）</a></li>
+            <li><a href="./MAF_Hosted_Agent_Handson.html#lab6">オーケストレーター自体の Hosted Agent 化（Lab 6）</a></li>
+          </ol>
+        </div>
+        <details class="prereq">
+          <summary>対象者・必要なものを確認</summary>
+          <ul>
+            <li><strong>所要時間</strong>：約 3 時間</li>
+            <li><strong>対象</strong>：Python 開発者・ソリューション アーキテクト</li>
+            <li><strong>必要なもの</strong>：Azure サブスクリプション（<code>gpt-6-luna</code> クォータ）、Python 3.13 以上、<code>azd</code> 1.37.0 以上 + Foundry 拡張機能、Azure CLI 2.80 以上</li>
+          </ul>
+        </details>
+        <div class="card-foot">
+          <span class="updated">最終確認：2026/12/16</span>
+          <a class="btn-open" href="./MAF_Hosted_Agent_Handson.html">資料を開く →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="sec-title">
+      <h2>コース比較ガイド</h2>
+      <span>関心領域・開発スタイルから選ぶ</span>
+    </div>
+
+    <div class="panel">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>コース</th>
+              <th>テーマ・位置づけ</th>
+              <th>開発スタイル</th>
+              <th>主な利用サービス / ツール</th>
+              <th>所要時間</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><a href="./GitHub-Copilot-App-Handson.html">1. GitHub Copilot app ハンズオン</a></strong></td>
+              <td>AI エージェントを活用した日常の開発・PR レビュー・並列タスク処理の習得</td>
+              <td>デスクトップ GUI + Git 操作（コーディング不要で体験可能）</td>
+              <td>GitHub Copilot app、GitHub リポジトリ / Issues / Pull Requests</td>
+              <td>約 120 分</td>
+            </tr>
+            <tr>
+              <td><strong><a href="./LogicApps_AgentWorkflow_Handson.html">2. Logic Apps × Microsoft Foundry</a></strong></td>
+              <td>業務システム（メール等）を起点とした AI ルーティングとガードレール付き自動応答</td>
+              <td>ローコード（Azure portal / Foundry ポータル + Cloud Shell）</td>
+              <td>Azure Logic Apps (Standard)、Microsoft Foundry 宣言型エージェント、Office 365 Outlook</td>
+              <td>約 100 分</td>
+            </tr>
+            <tr>
+              <td><strong><a href="./MAF_Hosted_Agent_Handson.html">3. Microsoft Agent Framework × Hosted Agent</a></strong></td>
+              <td>カスタムツールを持つエージェント実装・マネージドホスティング・マルチエージェント連携</td>
+              <td>コードファースト（Python 3.13 / CLI デプロイ）</td>
+              <td>Microsoft Agent Framework、Foundry Hosted Agents、Azure Developer CLI (<code>azd</code>)</td>
+              <td>約 3 時間</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="notice" aria-label="受講にあたっての共通事項">
+      <h3>受講にあたっての共通事項</h3>
+      <ul>
+        <li><strong>検証用環境・架空データの使用</strong>：必ず練習用の GitHub リポジトリや検証用 Azure サブスクリプションで実施してください。実在の顧客情報・個人情報・機密情報・シークレットは入力しないでください。</li>
+        <li><strong>プレビュー機能について</strong>：一部にパブリックプレビューやプレリリース段階の機能を含みます。UI 表記や CLI の挙動が変わる場合があるため、各資料末尾の公式ドキュメントもあわせてご参照ください。</li>
+        <li><strong>後片付けの実施</strong>：Azure 上にリソース（Logic Apps Standard プラン、Foundry Hosted Agent、モデルデプロイ等）を作成するコースでは、受講後に必ず各資料の「後片付け」手順を実施して不要な課金を防止してください。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Azure &amp; GitHub Hands-on Labs Portal</span>
+    <span>
+      <a href="https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/">GitHub Pages</a>
+      ・
+      <a href="https://github.com/Yuichi-Ikeda/Azure-GitHub-Various-HOL" target="_blank" rel="noopener noreferrer">Yuichi-Ikeda/Azure-GitHub-Various-HOL</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>

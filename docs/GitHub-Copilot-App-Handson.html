@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Copilot app ハンズオン｜基本操作編</title>
+<style>
+:root{
+  --bg:#f6f8fa;--surface:#ffffff;--surface-2:#f6f8fa;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;
+  --accent:#0969da;--accent-weak:#ddf4ff;--on-accent:#ffffff;
+  --brand:#8250df;--brand-weak:#fbefff;
+  --ok:#1a7f37;--ok-weak:#dafbe1;--warn:#9a6700;--warn-weak:#fff8c5;--danger:#cf222e;--danger-weak:#ffebe9;
+  --code-bg:#eff2f5;--hero-1:#24292f;--hero-2:#4c2889;--hero-fg:#ffffff;--hero-line:rgba(255,255,255,.24);--hero-chip:rgba(255,255,255,.08);
+  --shadow:0 1px 2px rgba(31,35,40,.05),0 6px 20px rgba(31,35,40,.05);
+  --radius:14px;--max:62rem;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1117;--surface:#151b23;--surface-2:#1c232d;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;
+    --accent:#4493f8;--accent-weak:#132a47;--on-accent:#0d1117;
+    --brand:#b691fb;--brand-weak:#2b2145;
+    --ok:#3fb950;--ok-weak:#12301c;--warn:#d29922;--warn-weak:#33290f;--danger:#f85149;--danger-weak:#3d1619;
+    --code-bg:#222a35;--hero-1:#010409;--hero-2:#33206b;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;font-size:16px;line-height:1.75;text-align:start}
+.page{max-width:var(--max);margin-inline:auto;padding-block:2rem 4rem;padding-inline:1.25rem}
+a{color:var(--accent);text-underline-offset:2px}
+h1,h2,h3,h4{line-height:1.35;margin-block:0 .6em}
+h2{font-size:1.5rem}
+h3{font-size:1.12rem;margin-block-start:1.5rem;padding-block-end:.25rem;border-block-end:1px solid var(--border)}
+p{margin-block:0 .9em}
+ul,ol{padding-inline-start:1.4rem}
+small{font-size:.8em;color:var(--muted)}
+figure{margin:0}
+code,kbd,.mono{font-family:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono","Noto Sans Mono CJK JP",monospace}
+code{font-size:.86em;background:var(--code-bg);padding:.1em .4em;border-radius:6px;white-space:nowrap}
+.ui{display:inline-block;font-weight:600;font-size:.9em;line-height:1.5;padding:0 .45em;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);white-space:nowrap}
+.muted{color:var(--muted)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:var(--hero-fg);border-radius:20px;padding:2.25rem 2rem;margin-block-end:1.25rem;box-shadow:var(--shadow)}
+.hero .eyebrow{letter-spacing:.14em;font-size:.78rem;font-weight:700;opacity:.85;margin:0 0 .5rem}
+.hero h1{font-size:2.1rem;margin:0 0 .6rem}
+.hero .lead{font-size:1.05rem;opacity:.95;max-width:46rem;margin:0}
+.hero .meta{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem}
+.hero .meta li{background:var(--hero-chip);border:1px solid var(--hero-line);border-radius:10px;padding:.6rem .8rem;font-size:.9rem;line-height:1.55}
+.hero .meta b{display:block;font-size:.72rem;letter-spacing:.08em;opacity:.8}
+
+/* toc */
+nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem 1.5rem;box-shadow:var(--shadow)}
+nav.toc h2{font-size:1.05rem;margin:0 0 .5rem}
+nav.toc ol{columns:2;column-gap:2.5rem;margin:0;padding-inline-start:1.4rem;font-size:.95rem}
+nav.toc li{break-inside:avoid;margin-block:.12rem}
+
+/* sections */
+section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.7rem 1.1rem;margin-block:1.2rem;box-shadow:var(--shadow);scroll-margin-block-start:1rem}
+.sec-head{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-block-end:.9rem}
+.sec-head h2{margin:0}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.07em;padding:.18rem .62rem;border-radius:999px;background:var(--brand-weak);color:var(--brand);border:1px solid var(--brand);white-space:nowrap}
+.badge.opt{background:var(--warn-weak);color:var(--warn);border-color:var(--warn)}
+.time{margin-inline-start:auto;font-size:.85rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:.12rem .75rem;white-space:nowrap}
+.goal{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:.65rem 1rem;margin-block:0 1rem;font-size:.95rem}
+.goal b{color:var(--brand);margin-inline-end:.6rem}
+
+/* steps */
+ol.steps{list-style:none;counter-reset:step;margin:0 0 1rem;padding:0}
+ol.steps>li{counter-increment:step;position:relative;padding-inline-start:2.6rem;margin-block:0 .95rem}
+ol.steps>li::before{content:counter(step);position:absolute;inset-inline-start:0;inset-block-start:.1rem;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:center}
+ol.steps ul{margin:.35rem 0 .25rem;padding-inline-start:1.2rem}
+ol.steps li li{margin-block:.15rem}
+
+/* callouts */
+.callout{border:1px solid var(--border);border-inline-start:4px solid var(--accent);background:var(--accent-weak);border-radius:10px;padding:.75rem 1rem;margin-block:.9rem}
+.callout .ttl{font-weight:700;display:block;margin-block-end:.25rem}
+.callout ul{margin:.2rem 0 0;padding-inline-start:1.2rem}
+.callout li{margin-block:.2rem}
+.callout.tip{border-inline-start-color:var(--brand);background:var(--brand-weak)}
+.callout.warn{border-inline-start-color:var(--warn);background:var(--warn-weak)}
+.callout.check{border-inline-start-color:var(--ok);background:var(--ok-weak)}
+.chip{display:inline-block;font-size:.78rem;font-weight:700;padding:.05rem .55rem;border-radius:6px;border:1px solid var(--border);border-inline-start:4px solid var(--accent);background:var(--accent-weak);margin-inline-end:.2rem;white-space:nowrap}
+.chip.tip{border-inline-start-color:var(--brand);background:var(--brand-weak)}
+.chip.warn{border-inline-start-color:var(--warn);background:var(--warn-weak)}
+.chip.check{border-inline-start-color:var(--ok);background:var(--ok-weak)}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-size:.9rem;margin-block:.3rem 1rem}
+
+/* prompts */
+.prompt{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-block:.55rem .8rem}
+.prompt .label{font-size:.76rem;font-weight:700;letter-spacing:.04em;color:var(--muted);background:var(--surface-2);padding:.32rem .85rem;border-block-end:1px solid var(--border)}
+.prompt pre{margin:0;padding:.8rem 1rem;white-space:pre-wrap;word-break:break-word;background:var(--code-bg);font-family:inherit;font-size:.92rem;line-height:1.7}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:.6rem 1rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:start;vertical-align:top;padding:.55rem .7rem;border-block-end:1px solid var(--border)}
+thead th{background:var(--surface-2);color:var(--muted);font-weight:700;font-size:.8rem;letter-spacing:.03em;border-block-end:2px solid var(--border);white-space:nowrap}
+table.agenda td:first-child,table.agenda td:last-child,table.cmd td:first-child,table.terms td:first-child{white-space:nowrap}
+table.cmd td:last-child{color:var(--muted);font-size:.86rem}
+tr.grp td{background:var(--surface-2);color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:.04em}
+tr.total td{font-weight:700;border-block-start:2px solid var(--border)}
+table.kv th{width:11rem;color:var(--muted);font-weight:600;background:transparent}
+table.kv{max-width:36rem}
+
+/* facts & flow */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.7rem;margin-block:1rem}
+.fact{border:1px solid var(--border);border-radius:10px;padding:.8rem .95rem;background:var(--surface-2)}
+.fact h4{margin:0 0 .3rem;font-size:.86rem;color:var(--brand)}
+.fact p{margin:0;font-size:.92rem;line-height:1.65}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem;margin-block:.8rem}
+.flow .st{border:1px solid var(--border);border-block-start:3px solid var(--brand);border-radius:10px;padding:.65rem .7rem;background:var(--surface-2)}
+.flow .st b{display:block;color:var(--brand);font-size:.76rem;letter-spacing:.05em;margin-block-end:.2rem}
+.flow .st span{display:block;font-size:.86rem;line-height:1.55}
+
+/* wireframe */
+.wire{margin-block:.6rem 1rem}
+.wf{display:grid;grid-template-columns:12.5rem 1fr 10rem;min-height:23rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);font-size:.8rem;line-height:1.5}
+.wf-side{background:var(--surface-2);border-inline-end:1px solid var(--border);padding:.8rem .6rem;position:relative}
+.wf-brand{font-weight:700;margin-block-end:.6rem;font-size:.84rem}
+.wf-side ul{list-style:none;margin:0;padding:0}
+.wf-side li{padding:.18rem .5rem;border-radius:6px}
+.wf-side li.grp{margin-block-start:.45rem;font-weight:700;color:var(--muted);font-size:.76rem}
+.wf-side li.sub{padding-inline-start:1.1rem;color:var(--muted)}
+.wf-side li.sel{background:var(--accent-weak);color:var(--fg)}
+.wf-main{display:flex;flex-direction:column;padding:.9rem;gap:.55rem;position:relative}
+.wf-msg{max-width:82%;border-radius:10px;padding:.45rem .7rem;border:1px solid var(--border)}
+.wf-msg.user{align-self:flex-end;background:var(--accent-weak)}
+.wf-msg.agent{align-self:flex-start;background:var(--surface-2)}
+.wf-spacer{flex:1}
+.wf-btns{display:flex;align-items:center;gap:.4rem}
+.wf-btn{border:1px solid var(--border);border-radius:6px;padding:.1rem .6rem;background:var(--surface-2);font-weight:600}
+.wf-prompt{border:1.5px solid var(--accent);border-radius:10px;padding:.55rem .7rem;position:relative}
+.wf-ph{color:var(--muted);margin-block-end:.45rem;padding-inline-end:1.8rem}
+.wf-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.wf-chip{border:1px solid var(--border);border-radius:999px;padding:.02rem .55rem;background:var(--surface-2);font-size:.72rem;white-space:nowrap}
+.wf-right{background:var(--surface-2);border-inline-start:1px solid var(--border);padding:.8rem .6rem;position:relative}
+.wf-term{background:var(--code-bg);border-radius:6px;padding:.45rem .5rem;font-size:.72rem;color:var(--muted)}
+.mk{position:absolute;inset-block-start:.45rem;inset-inline-end:.45rem;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--brand);color:var(--on-accent);font-weight:700;font-size:.76rem;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.mk.inline{position:static;display:inline-flex;flex:none}
+figcaption{font-size:.8rem;color:var(--muted);margin-block-start:.4rem}
+
+/* lists */
+ul.check{list-style:none;padding:0;margin:.4rem 0 1rem}
+ul.check li{position:relative;padding-inline-start:1.9rem;margin-block:.4rem}
+ul.check li::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.32rem;width:1.05rem;height:1.05rem;border:2px solid var(--ok);border-radius:4px}
+ul.refs{list-style:none;padding:0;margin:0}
+ul.refs li{padding-block:.5rem;border-block-end:1px solid var(--border)}
+ul.refs li:last-child{border-block-end:0}
+ul.refs .url{display:block;font-size:.78rem;color:var(--muted);word-break:break-all}
+footer.foot{font-size:.82rem;color:var(--muted);margin-block-start:1.5rem;padding-inline:.4rem}
+
+@media (max-width:48rem){
+  .flow{grid-template-columns:1fr 1fr}
+  .wf{grid-template-columns:1fr}
+  .wf-right{display:none}
+  .wf-side{border-inline-end:0;border-block-end:1px solid var(--border)}
+  nav.toc ol{columns:1}
+}
+@media (max-width:40rem){
+  .hero{padding:1.5rem 1.2rem}
+  .hero h1{font-size:1.6rem}
+  section{padding:1.2rem 1rem .8rem}
+  .time{margin-inline-start:0}
+}
+@media print{
+  :root{--bg:#ffffff;--surface:#ffffff;--surface-2:#f5f5f5;--fg:#000000;--muted:#444444;--border:#999999;--code-bg:#f2f2f2;--accent:#0645ad;--accent-weak:#eef4ff;--on-accent:#ffffff;--brand:#5a2ca0;--brand-weak:#f4eefc;--ok:#1a7f37;--ok-weak:#eef8ef;--warn:#7a5200;--warn-weak:#fff8e1;--shadow:none}
+  @page{margin:14mm}
+  body{font-size:10.5pt}
+  .page{max-width:none;padding:0}
+  .hero{background:none;color:var(--fg);border:2px solid var(--fg)}
+  .hero .meta li{background:none;border-color:var(--border)}
+  section,nav.toc{box-shadow:none}
+  .callout,.prompt,.fact,.flow .st,tr,.wf,.goal,ul.check li{break-inside:avoid}
+  h2,h3,.sec-head{break-after:avoid}
+  a{color:var(--fg)}
+  .tbl{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <p class="eyebrow">HANDS-ON GUIDE ｜ 基本操作編</p>
+  <h1>GitHub Copilot app ハンズオン</h1>
+  <p class="lead">デスクトップアプリ「GitHub Copilot app」で、エージェントに作業を任せ、変更をレビューし、プルリクエストをマージするまでの流れを、手を動かしながら一通り体験します。</p>
+  <ul class="meta">
+    <li><b>所要時間</b>約 120 分（オプション演習 +20 分）</li>
+    <li><b>対象</b>Git と GitHub の基本操作がわかる開発者・テックリード</li>
+    <li><b>必要なもの</b>GitHub アカウント、Copilot プラン（または自前のモデルプロバイダー）、Git</li>
+    <li><b>情報の基準日</b>2026 年 12 月 7 日時点の GitHub Docs</li>
+  </ul>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#overview">ハンズオンの概要</a></li>
+    <li><a href="#about">GitHub Copilot app とは</a></li>
+    <li><a href="#ui">画面構成</a></li>
+    <li><a href="#lab0">Lab 0　練習用リポジトリの準備</a></li>
+    <li><a href="#lab1">Lab 1　インストールとサインイン</a></li>
+    <li><a href="#lab2">Lab 2　リポジトリの接続と画面ツアー</a></li>
+    <li><a href="#lab3">Lab 3　Chats で要件を整理する</a></li>
+    <li><a href="#lab4">Lab 4　最初のエージェントセッション</a></li>
+    <li><a href="#lab5">Lab 5　レビューしてプルリクエストを出す</a></li>
+    <li><a href="#lab6">Lab 6　Plan モード・ツール権限・モデル</a></li>
+    <li><a href="#lab7">Lab 7　並列セッションを動かす</a></li>
+    <li><a href="#lab8">Lab 8　Issue から着手して Agent Merge で仕上げる</a></li>
+    <li><a href="#lab9">Lab 9　自分流にカスタマイズする</a></li>
+    <li><a href="#lab10">Lab 10　Automations（オプション）</a></li>
+    <li><a href="#lab11">Lab 11　Projects（オプション）</a></li>
+    <li><a href="#commands">スラッシュコマンド早見表</a></li>
+    <li><a href="#tips">上手に使うコツ</a></li>
+    <li><a href="#troubleshooting">困ったときは</a></li>
+    <li><a href="#cleanup">後片付けと振り返り</a></li>
+    <li><a href="#instructor">講師向け 事前チェックリスト</a></li>
+    <li><a href="#references">参考リンク</a></li>
+  </ol>
+</nav>
+
+<section id="overview">
+  <div class="sec-head"><span class="badge">INTRO</span><h2>ハンズオンの概要</h2></div>
+  <h3>このハンズオンのゴール</h3>
+  <ul class="check">
+    <li>GitHub Copilot app をインストールし、リポジトリを接続してエージェントセッションを開始できる</li>
+    <li>セッションモード（Interactive／Plan／Autopilot）、ツール権限、モデルを目的に応じて使い分けられる</li>
+    <li>エージェントの変更をレビューし、アプリ内でプルリクエストの作成からマージまで完結できる</li>
+    <li>複数のセッションを並列に動かし、Issue を起点に作業を進められる</li>
+    <li>指示（Instructions）、スキル、MCP サーバーで、自分やチームの流儀に合わせられる</li>
+  </ul>
+  <h3>アジェンダ</h3>
+  <div class="tbl"><table class="agenda">
+    <thead><tr><th>パート</th><th>内容</th><th>主な操作</th><th>目安</th></tr></thead>
+    <tbody>
+      <tr><td>導入</td><td>概要と画面構成の説明</td><td>—</td><td>10 分</td></tr>
+      <tr><td>Lab 0</td><td>練習用リポジトリの準備</td><td>GitHub でリポジトリを作成</td><td>5 分</td></tr>
+      <tr><td>Lab 1</td><td>インストールとサインイン</td><td>Sign in to GitHub、オンボーディング</td><td>10 分</td></tr>
+      <tr><td>Lab 2</td><td>リポジトリの接続と画面ツアー</td><td>Sessions の ＋、サイドバー、設定</td><td>10 分</td></tr>
+      <tr><td>Lab 3</td><td>Chats で要件を整理する</td><td>Chats、Archive chat</td><td>5 分</td></tr>
+      <tr><td>Lab 4</td><td>最初のエージェントセッション</td><td>New worktree、Interactive、Changes</td><td>15 分</td></tr>
+      <tr><td>Lab 5</td><td>レビューしてプルリクエストを出す</td><td>/review、Create PR、Pull requests</td><td>15 分</td></tr>
+      <tr><td>Lab 6</td><td>Plan モード・ツール権限・モデル</td><td>Plan、Tool permissions、モデルピッカー</td><td>15 分</td></tr>
+      <tr><td>Lab 7</td><td>並列セッションを動かす</td><td>複数セッション、Autopilot</td><td>10 分</td></tr>
+      <tr><td>Lab 8</td><td>Issue から着手して Agent Merge で仕上げる</td><td>Issues、New session、Agent Merge</td><td>10 分</td></tr>
+      <tr><td>Lab 9</td><td>自分流にカスタマイズする</td><td>App instructions、Customize</td><td>10 分</td></tr>
+      <tr><td>まとめ</td><td>後片付けと振り返り</td><td>Manage sessions</td><td>5 分</td></tr>
+      <tr class="total"><td colspan="3">合計（コア）</td><td>120 分</td></tr>
+      <tr><td>オプション</td><td>Lab 10 Automations／Lab 11 Projects</td><td>Create automation、New project</td><td>各 10 分</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <span class="ttl">はじめに必ずお読みください</span>
+    <ul>
+      <li><b>練習用リポジトリで実施してください。</b>エージェントはファイルの編集やコマンドの実行を行います。業務リポジトリでは試さないでください。</li>
+      <li><b>ローカルサンドボックスは既定でオフです。</b>オフのままだと、エージェントが実行するシェルコマンドはあなたのユーザーアカウントと同じ権限で動作します。本ハンズオンでは、ツール権限を <span class="ui">Ask every time</span>（毎回確認）から始めます。</li>
+      <li><b>AI クレジット（利用量）を消費します。</b>使用状況は <code>/usage</code> で確認できます。</li>
+      <li><b>プレビュー機能を含みます。</b>Projects、ローカルサンドボックス、Copilot connectors、<code>/security-review</code> などはパブリックプレビューで、画面表記や挙動が変わる可能性があります。</li>
+      <li><b>プロンプトにシークレットや機密情報を含めないでください。</b></li>
+    </ul>
+  </div>
+  <h3>この資料の読み方</h3>
+  <div class="legend">
+    <span><span class="chip">ポイント</span>補足説明</span>
+    <span><span class="chip tip">ヒント</span>時短・応用</span>
+    <span><span class="chip warn">注意</span>つまずきやすい点</span>
+    <span><span class="chip check">確認ポイント</span>次に進む前のチェック</span>
+  </div>
+  <p>画面上のボタンやメニューは <span class="ui">Sessions</span> のように英語表記のまま示します。プロンプト例はそのまま貼り付けて使えます。</p>
+</section>
+
+<section id="about">
+  <div class="sec-head"><span class="badge">CONCEPT</span><h2>GitHub Copilot app とは</h2></div>
+  <p>GitHub Copilot app は、<b>エージェント駆動の開発</b>のために作られたデスクトップアプリケーションです。複数の AI エージェントを並列に指揮し、GitHub の Issue やプルリクエストを扱い、ターミナル・IDE・ブラウザーを行き来することなく、開発ライフサイクル全体を 1 か所で進められます。GitHub Copilot CLI をベースに構築され、GitHub とネイティブに連携しているため、リポジトリ、ブランチ、CI パイプラインを追加設定なしで扱えます。</p>
+  <div class="facts">
+    <div class="fact"><h4>対象プラン</h4><p>すべての Copilot プランで利用できます（Copilot Free を含む）。プランがない場合も、自前のモデルプロバイダー（BYOK）で利用できます。</p></div>
+    <div class="fact"><h4>対応 OS</h4><p>macOS、Windows、Linux。Windows では WSL 2 のディストリビューション内でセッションを実行することもできます。</p></div>
+    <div class="fact"><h4>組織での利用</h4><p>Copilot Business／Enterprise では「GitHub Copilot app」ポリシーが有効である必要があります（既定で有効。Copilot CLI のポリシーとは別）。</p></div>
+    <div class="fact"><h4>Copilot CLI との関係</h4><p>Copilot CLI 上に構築されているため、リポジトリや Copilot CLI に設定済みのスキルと MCP サーバーは、アプリでもそのまま使えます。</p></div>
+  </div>
+  <h3>典型的なワークフロー</h3>
+  <div class="flow">
+    <div class="st"><b>STEP 1　開始</b><span>リポジトリやフォルダーで新しいセッションを開始。Issue から始めることも可能</span></div>
+    <div class="st"><b>STEP 2　設定</b><span>セッションモード（Interactive／Plan／Autopilot）とモデルを選ぶ</span></div>
+    <div class="st"><b>STEP 3　依頼</b><span>タスクを記述。エージェントがブランチ作成、コード記述、テスト実行</span></div>
+    <div class="st"><b>STEP 4　レビュー</b><span>変更を確認し、フィードバックして反復</span></div>
+    <div class="st"><b>STEP 5　着地</b><span>PR 作成、レビュー、CI 確認、マージまでアプリ内で完結</span></div>
+  </div>
+  <p class="muted">この流れを、それぞれ独立したワークスペースで複数同時に回し、必要に応じて切り替えられるのが最大の特徴です。</p>
+  <h3>押さえておきたい用語</h3>
+  <div class="tbl"><table class="terms">
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>エージェントセッション</td><td>エージェントにタスクを任せる作業単位。サイドバーにリポジトリごとにまとまって表示されます。</td></tr>
+      <tr><td>ワークスペース</td><td>セッションの作業場所。<span class="ui">New worktree</span>（専用の git worktree とブランチ）か <span class="ui">Current checkout</span>（既存のチェックアウト）を選びます。</td></tr>
+      <tr><td>セッションモード</td><td><span class="ui">Interactive</span>（協調して進める）、<span class="ui">Plan</span>（計画を承認してから実行）、<span class="ui">Autopilot</span>（完全自律）。いつでも切り替えられます。</td></tr>
+      <tr><td>ツール権限</td><td>ターミナルコマンドの実行やファイル編集などのツールを使う前に、承認を求めるかどうかの設定。セッションモードとは別の設定です。</td></tr>
+      <tr><td>実行環境</td><td>Environment で選ぶ実行場所。<span class="ui">This computer</span>（手元のマシン）か <span class="ui">Cloud</span>（GitHub がホストする分離環境＝クラウドサンドボックス）。</td></tr>
+      <tr><td>Chats</td><td>ブランチやワークスペースを作らずに、相談やブレインストーミングをする会話モード。</td></tr>
+      <tr><td>Projects</td><td>目標を与えると、複数のリポジトリ・セッション・定期タスクにまたがる作業を Copilot が調整する機能（パブリックプレビュー）。</td></tr>
+      <tr><td>Automations</td><td>繰り返し行うエージェント作業を保存し、スケジュール、リポジトリのイベント、オンデマンドで実行する機能。</td></tr>
+      <tr><td>キャンバス</td><td>人とエージェントが共同作業するための、エージェント駆動のカスタム UI や成果物。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">※ 正式名称は「GitHub Copilot app」です。本資料でもこの表記を使います。</p>
+</section>
+
+<section id="ui">
+  <div class="sec-head"><span class="badge">TOUR</span><h2>画面構成</h2></div>
+  <figure class="wire">
+    <div class="wf" role="img" aria-label="GitHub Copilot app の画面構成の模式図。左にサイドバー、中央に会話ビューとプロンプト欄、右に右パネルがある。">
+      <div class="wf-side">
+        <span class="mk">1</span>
+        <div class="wf-brand">GitHub Copilot app</div>
+        <ul>
+          <li>＋ New</li>
+          <li>Pull requests</li>
+          <li>Issues</li>
+          <li>Automations</li>
+          <li>Customize</li>
+          <li>Search</li>
+          <li class="grp">Projects</li>
+          <li class="grp">Sessions　＋</li>
+          <li class="sub">copilot-app-handson</li>
+          <li class="sub sel">ToDo CLI を作成</li>
+          <li class="sub">README を改善</li>
+          <li class="grp">Chats</li>
+        </ul>
+      </div>
+      <div class="wf-main">
+        <span class="mk">2</span>
+        <div class="wf-msg user">小さくてリスクの低い変更を 1 つ提案して、実装してください。</div>
+        <div class="wf-msg agent">README の手順を修正します。テストを実行するコマンドの承認をお願いします。</div>
+        <div class="wf-spacer"></div>
+        <div class="wf-btns"><span class="wf-btn">Changes</span><span class="wf-btn">PR</span><span class="mk inline">3</span></div>
+        <div class="wf-prompt">
+          <span class="mk">4</span>
+          <div class="wf-ph">タスクを入力…　<code>#</code> Issue　<code>@</code> ファイル　<code>/</code> コマンド</div>
+          <div class="wf-chips"><span class="wf-chip">This computer ▾</span><span class="wf-chip">New worktree ▾</span><span class="wf-chip">Interactive ▾</span><span class="wf-chip">モデル ▾</span><span class="wf-chip">推論レベル ▾</span><span class="mk inline">5</span></div>
+        </div>
+      </div>
+      <div class="wf-right">
+        <span class="mk">6</span>
+        <div class="wf-brand">右パネル</div>
+        <div class="wf-term mono">/terminal で開いたターミナルなど</div>
+      </div>
+    </div>
+    <figcaption>画面イメージ（説明用の模式図）。実際のレイアウトやラベルはバージョンにより異なります。</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>エリア</th><th>役割</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mk inline">1</span></td><td>サイドバー</td><td>各機能への入口。セッションはリポジトリごとにまとまって表示され、クリックで切り替えます。</td></tr>
+      <tr><td><span class="mk inline">2</span></td><td>会話ビュー</td><td>エージェントの作業経過、質問、承認要求を確認し、フィードバックを返します。</td></tr>
+      <tr><td><span class="mk inline">3</span></td><td>Changes／PR</td><td>プロンプト欄の上にあり、差分の確認や、作成済みプルリクエストの表示に使います。</td></tr>
+      <tr><td><span class="mk inline">4</span></td><td>プロンプト欄</td><td><code>#</code> で Issue を参照、<code>@</code> でファイルを追加、<code>/</code> でスラッシュコマンドを呼び出します。</td></tr>
+      <tr><td><span class="mk inline">5</span></td><td>セッション設定</td><td>プロンプト欄の下のドロップダウンで、実行環境、ワークスペース、モード、モデル、推論レベルを選びます。</td></tr>
+      <tr><td><span class="mk inline">6</span></td><td>右パネル</td><td><code>/terminal</code> で開くターミナルなどが表示されます。Projects では Overview／Library／Automations タブが並びます。</td></tr>
+    </tbody>
+  </table></div>
+  <h3>サイドバーの項目</h3>
+  <div class="tbl"><table class="terms">
+    <thead><tr><th>項目</th><th>できること</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">New</span></td><td>新しいエージェントセッションを開始</td></tr>
+      <tr><td><span class="ui">Pull requests</span></td><td>プルリクエストの一覧、CI ステータスの確認、レビュー</td></tr>
+      <tr><td><span class="ui">Issues</span></td><td>Issue を参照し、そこからエージェントセッションを開始</td></tr>
+      <tr><td><span class="ui">Automations</span></td><td>スケジュールやオンデマンドで実行する、保存済みのエージェントタスク</td></tr>
+      <tr><td><span class="ui">Customize</span></td><td>プラグイン、スキル、MCP サーバー、キャンバスの検索と管理</td></tr>
+      <tr><td><span class="ui">Search</span></td><td>リポジトリを横断して検索</td></tr>
+      <tr><td><span class="ui">Projects</span></td><td>Copilot と進める継続的な作業を整理。複数リポジトリのセッション、進捗、コンテキストの共有、成果物、定期タスクをまとめて扱う</td></tr>
+      <tr><td><span class="ui">Sessions</span></td><td>接続したリポジトリやローカルフォルダーと、そのアクティブなセッション。＋ から追加や新しいセッションの開始</td></tr>
+      <tr><td><span class="ui">Chats</span></td><td>ブランチやワークスペースを必要としない一般的な会話</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip"><span class="ttl">ヒント</span>キーボードショートカットは <span class="ui">Help</span> → <span class="ui">Keyboard Shortcuts</span> で一覧できます。フィードバックはアプリ左下の Give feedback アイコンから送れます。</div>
+</section>
+
+<section id="lab0">
+  <div class="sec-head"><span class="badge">LAB 0</span><h2>練習用リポジトリの準備</h2><span class="time">5 分</span></div>
+  <p class="goal"><b>ゴール</b>壊しても困らない、自分が書き込み権限を持つリポジトリを用意する</p>
+  <ol class="steps">
+    <li>ブラウザーで GitHub にサインインし、新しいリポジトリを作成します。
+      <ul>
+        <li>リポジトリ名：<code>copilot-app-handson</code>（任意）</li>
+        <li>公開範囲：<b>Private</b> を推奨</li>
+        <li>README を追加するオプションをオンにする（<code>main</code> ブランチが作成されます）</li>
+      </ul>
+    </li>
+    <li>講師からテンプレートリポジトリが提供されている場合は、<span class="ui">Use this template</span> から自分のアカウントに作成しても構いません。</li>
+  </ol>
+  <div class="callout"><span class="ttl">ポイント：2 つのコースがあります</span>
+    <ul>
+      <li><b>コース A（既存コードあり）</b>：テンプレートや手持ちのサンプルコードがあるリポジトリを使う</li>
+      <li><b>コース B（README のみ）</b>：空に近いリポジトリを使い、Lab 4 でエージェントにサンプルアプリを作らせる</li>
+    </ul>
+    以降の Lab では、コースによってプロンプト例が分かれる箇所があります。
+  </div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>練習用リポジトリの名前と URL を控えた。</div>
+</section>
+
+<section id="lab1">
+  <div class="sec-head"><span class="badge">LAB 1</span><h2>インストールとサインイン</h2><span class="time">10 分</span></div>
+  <p class="goal"><b>ゴール</b>アプリをインストールし、GitHub アカウントでサインインしてメイン画面を開く</p>
+  <ol class="steps">
+    <li>ダウンロードページ（<a href="https://github.com/features/ai/github-app">github.com/features/ai/github-app</a>）から、OS に合ったインストーラーを入手してインストールします。
+      <ul>
+        <li>提供ビルド：Windows（x64／ARM）、macOS（Apple Silicon／Intel）、Linux（x64／ARM）</li>
+        <li>すべてのビルドとリリースノートは <a href="https://github.com/github/app">github/app</a> リポジトリの Releases と changelog で確認できます。</li>
+      </ul>
+    </li>
+    <li>アプリを起動し、<span class="ui">Sign in to GitHub</span> をクリックして、画面の指示に従って認証します。
+      <ul>
+        <li>データレジデンシー付きの GitHub Enterprise Cloud（GHE.com）：<span class="ui">GitHub Enterprise Cloud</span> を選び、<code>*.ghe.com</code> のホスト名を入力</li>
+        <li>GitHub Enterprise Server：まずクラウドのアカウントでサインインし、後から GHES のアカウントを追加</li>
+      </ul>
+    </li>
+    <li>Copilot プランがない場合は、プランに申し込むか、自前のモデルプロバイダーで続行するかを選びます。プロバイダーを使う場合は、プロバイダーを選んで API キーなどの資格情報を入力し、<span class="ui">Save and continue</span> をクリックします。</li>
+    <li>最近の GitHub アクティビティをもとにリポジトリの候補が表示されるので、Lab 0 で作成したリポジトリを選びます（ローカルフォルダーの追加や、スキップして後から追加することもできます）。</li>
+    <li>テーマを選び、オンボーディングを完了します。</li>
+  </ol>
+  <div class="callout warn"><span class="ttl">注意：Copilot Business／Enterprise の場合</span>組織またはエンタープライズで「GitHub Copilot app」ポリシーが有効である必要があります。このポリシーは既定で有効で、Copilot CLI のポリシーとは別に管理されます。使えない場合は管理者に確認してください。</div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>メイン画面が開き、サイドバーが表示されている。</div>
+</section>
+
+<section id="lab2">
+  <div class="sec-head"><span class="badge">LAB 2</span><h2>リポジトリの接続と画面ツアー</h2><span class="time">10 分</span></div>
+  <p class="goal"><b>ゴール</b>作業対象のリポジトリを接続し、主要な画面と設定の場所を把握する</p>
+  <h3>A. リポジトリ（またはフォルダー）を接続する</h3>
+  <p>オンボーディングで練習用リポジトリを選んだ場合は、B に進んでください。</p>
+  <ol class="steps">
+    <li>サイドバーの <span class="ui">Sessions</span> の横にある <span class="ui">＋</span> をクリックします。</li>
+    <li>表示された画面で、追加元を選びます。
+      <ul>
+        <li><span class="ui">Add GitHub repository</span>：GitHub のリポジトリを参照してクローン</li>
+        <li><span class="ui">Clone repository</span>：Git の URL からクローン（GitHub 以外のホストや、アプリからアクセスできないプライベートリポジトリ向け）</li>
+        <li><span class="ui">Open local folder</span>：手元の既存フォルダー（クローン済みのリポジトリを含む）を開く</li>
+      </ul>
+    </li>
+  </ol>
+  <div class="callout tip"><span class="ttl">ヒント</span>Azure DevOps のリポジトリは、アプリの設定で Azure DevOps 連携を有効にして Microsoft アカウントを接続すると、参照・追加できるようになります。</div>
+  <h3>B. 画面ツアー</h3>
+  <ol class="steps">
+    <li>サイドバーの <span class="ui">Pull requests</span>、<span class="ui">Issues</span>、<span class="ui">Search</span> を順に開き、どんな情報が表示されるか確認します。</li>
+    <li><span class="ui">Customize</span> を開き、おすすめのカスタマイズやインストール済み（<span class="ui">Installed</span>）の一覧を眺めます。インストールは Lab 9 で行います。</li>
+    <li><span class="ui">Help</span> → <span class="ui">Keyboard Shortcuts</span> を開き、セッションの切り替えなどのショートカットを確認します。</li>
+    <li>アプリの設定を開き、<span class="ui">Sessions</span> の <span class="ui">Tool permissions</span> を <span class="ui">Ask every time</span> にします。今後のローカルセッションの既定値になります。</li>
+  </ol>
+  <div class="callout"><span class="ttl">ポイント</span>B の手順 4 で既定値を「毎回確認」にしておくと、エージェントがどんなコマンドを実行しようとしているかを一つずつ観察できます。慣れてきたら Lab 6 で <span class="ui">Assisted</span> を試します。</div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>
+    <ul>
+      <li><span class="ui">Sessions</span> の下に練習用リポジトリが表示されている</li>
+      <li>ツール権限の既定値が <span class="ui">Ask every time</span> になっている</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lab3">
+  <div class="sec-head"><span class="badge">LAB 3</span><h2>Chats で要件を整理する</h2><span class="time">5 分</span></div>
+  <p class="goal"><b>ゴール</b>ブランチを作らずに相談できる Chats で、作業の範囲を先に固める</p>
+  <p>Chats はブランチやワークスペースを作らない会話モードです。本格的なセッションを開く前に要件を明確にしておくと、手戻りと AI クレジットの無駄を減らせます。</p>
+  <ol class="steps">
+    <li>サイドバーの <span class="ui">Chats</span> から新しいチャットを開始します。</li>
+    <li>次のプロンプトを送信します（コース A の方は、試したい改善テーマに置き換えて構いません）。
+      <div class="prompt"><div class="label">プロンプト例</div><pre>Python 3 の標準ライブラリだけで動く、小さな ToDo 管理 CLI（追加・一覧・完了）を作りたいです。
+最小限の要件、ファイル構成案、受け入れ条件を箇条書きで整理してください。
+コードはまだ書かないでください。</pre></div>
+    </li>
+    <li>回答を読み、気になる点を 1 つ追加で質問します（例：「データの保存形式は何が適切ですか？」）。</li>
+    <li>サイドバーでチャットを右クリックし、<span class="ui">Archive chat</span> でアーカイブします。履歴は失われません。</li>
+  </ol>
+  <div class="callout check"><span class="ttl">確認ポイント</span>Lab 4 で依頼する内容の範囲が明確になった。チャットをアーカイブできた。</div>
+</section>
+
+<section id="lab4">
+  <div class="sec-head"><span class="badge">LAB 4</span><h2>最初のエージェントセッション</h2><span class="time">15 分</span></div>
+  <p class="goal"><b>ゴール</b>Interactive モードでエージェントにコードを変更させ、差分を確認しながら反復する</p>
+  <ol class="steps">
+    <li>サイドバーの <span class="ui">Sessions</span> の横の <span class="ui">＋</span> をクリックし、「Start session in」で練習用リポジトリを選びます。</li>
+    <li>プロンプト欄の下のドロップダウンを次のように設定します。
+      <div class="tbl"><table class="kv">
+        <tbody>
+          <tr><th>Environment</th><td><span class="ui">This computer</span></td></tr>
+          <tr><th>Workspace</th><td><span class="ui">New worktree</span>（ベースブランチは <code>main</code>）</td></tr>
+          <tr><th>セッションモード</th><td><span class="ui">Interactive</span></td></tr>
+          <tr><th>モデル／推論レベル</th><td>既定のまま（Lab 6 で切り替えます）</td></tr>
+        </tbody>
+      </table></div>
+    </li>
+    <li>プロンプトを入力して送信します。
+      <div class="prompt"><div class="label">プロンプト例：コース A（既存コードあり）</div><pre>このリポジトリに対して、小さくてリスクの低いコード変更を 1 つ提案し、実装したうえで差分を説明してください。</pre></div>
+      <div class="prompt"><div class="label">プロンプト例：コース B（README のみ）</div><pre>このリポジトリに、Python 3 の標準ライブラリだけで動く小さな ToDo 管理 CLI（追加・一覧・完了）を作成してください。
+unittest でテストを書いて実行し、README に使い方を追記してください。
+構成は最小限にしてください。</pre></div>
+    </li>
+    <li>エージェントからの質問や承認要求に応答します。<b>実行しようとしているコマンドの内容を読んでから</b>許可しましょう。</li>
+    <li>エージェントが変更を加えたら、プロンプト欄の上の <span class="ui">Changes</span> をクリックして差分を確認します。</li>
+    <li>同じセッションでフィードバックし、満足できるまで反復します。
+      <div class="prompt"><div class="label">フィードバック例</div><pre>エラーメッセージをわかりやすくし、その挙動を確かめるテストを 1 件追加してください。</pre></div>
+    </li>
+    <li><code>/rename</code> でセッションに分かりやすい名前（例：「ToDo CLI を作成」）を付けます。</li>
+  </ol>
+  <div class="callout"><span class="ttl">ポイント：New worktree とは</span>セッションごとに、リポジトリの別の作業コピー（git worktree）とブランチが用意されます。手元のチェックアウトや他のセッションとファイルやブランチが衝突しないため、並列作業の土台になります。</div>
+  <div class="callout tip"><span class="ttl">ヒント</span>Python がない環境では、プロンプトの「Python 3 の標準ライブラリ」を、手元で使える言語やランタイム（Node.js など）に置き換えてください。</div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>
+    <ul>
+      <li>サイドバーの <span class="ui">Sessions</span> にこのセッションが表示され、クリックで切り替えられる</li>
+      <li><span class="ui">Changes</span> で差分を確認できた</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lab5">
+  <div class="sec-head"><span class="badge">LAB 5</span><h2>レビューしてプルリクエストを出す</h2><span class="time">15 分</span></div>
+  <p class="goal"><b>ゴール</b>セッション内でセルフレビューを行い、プルリクエストの作成からマージまでをアプリ内で完結させる</p>
+  <h3>A. マージ前のセルフレビュー</h3>
+  <ol class="steps">
+    <li>Lab 4 のセッションで <code>/review</code> を実行し、現在のセッションの変更をレビューさせます。</li>
+    <li>続けて <code>/security-review</code>（パブリックプレビュー）を実行します。確度の高い脆弱性が、重大度と確信度のスコア付きで優先順位順に報告され、修正案を同じセッションで適用・検証できます。</li>
+    <li>指摘があれば、エージェントに修正を依頼します。</li>
+  </ol>
+  <h3>B. プルリクエストを作成してマージする</h3>
+  <ol class="steps">
+    <li>変更を残す場合は <span class="ui">Create PR</span> をクリックします（<code>/pr-open</code> でも可）。</li>
+    <li>プロンプト欄の上の <span class="ui">PR</span> をクリックし、作成したプルリクエストをアプリ内で表示します。</li>
+    <li>サイドバーの <span class="ui">Pull requests</span> から同じプルリクエストを開き、概要（サマリー、CI チェックの結果、レビューのアクティビティ）を確認します。<span class="ui">Files changed</span> タブで差分も確認しましょう。</li>
+    <li>プルリクエストの詳細画面の上部にある <span class="ui">Review</span> から、レビューを送信します。</li>
+    <li>マージできる状態になったら、セッションで <code>/pr-merge</code> を実行してマージします。</li>
+  </ol>
+  <div class="callout warn"><span class="ttl">注意：自分の PR は承認できません</span>GitHub では、プルリクエストの作成者は自分の PR を承認（Approve）できないため、レビューはコメントとして送信します。ブランチ保護で承認が必須になっている場合は、隣の参加者にレビューを依頼してください。</div>
+  <div class="callout tip"><span class="ttl">ヒント：指摘への対応や CI の修正もエージェントに任せられる</span>
+    <ul>
+      <li>レビューコメントの <span class="ui">Fix</span> で、エージェントに対応を依頼（<code>/pr-resolve-comments</code> でも可）</li>
+      <li>CI が失敗している場合は <span class="ui">Fix failing checks</span>（<code>/pr-fix-checks</code> でも可）</li>
+      <li>エージェントにプルリクエストを作成させると、リポジトリの PR テンプレートに沿って作成されます</li>
+    </ul>
+  </div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>プルリクエストがマージされ、<code>main</code> に変更が反映された。<b>コース B の方は、ここで必ずマージしてください</b>（以降の Lab では <code>main</code> をベースに新しい worktree を作るため）。</div>
+</section>
+
+<section id="lab6">
+  <div class="sec-head"><span class="badge">LAB 6</span><h2>Plan モード・ツール権限・モデル</h2><span class="time">15 分</span></div>
+  <p class="goal"><b>ゴール</b>計画を承認してから実行させる流れを体験し、ツール権限とモデルを状況に応じて切り替える</p>
+  <h3>A. Plan モードで「計画 → 承認 → 実行」</h3>
+  <ol class="steps">
+    <li>新しいセッションを開始し（<span class="ui">New worktree</span>、ベースは <code>main</code>）、モードを <span class="ui">Plan</span> にします。プロンプトの先頭に <code>/plan</code> を付けても切り替えられます。</li>
+    <li>次のプロンプトを送信します。
+      <div class="prompt"><div class="label">プロンプト例</div><pre>README に「セットアップ手順」と「よくある質問」のセクションを追加したいです。
+どのファイルをどう変更するか、実行前に計画を提示してください。</pre></div>
+    </li>
+    <li>提示された計画をレビューし、修正点をフィードバックします（例：「よくある質問は 3 問までにしてください」）。</li>
+    <li>計画に納得したら承認し、実行させます。</li>
+  </ol>
+  <h3>B. ツール権限を使い分ける</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>設定</th><th>挙動</th><th>使いどころ（目安）</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Ask every time</span><br><small>手動承認</small></td><td>ツールを実行する前に毎回承認を求める。監視は最大だが、確認の回数も最も多い</td><td>初めて使うとき、重要なリポジトリ</td></tr>
+      <tr><td><span class="ui">Assisted</span></td><td>モデルが各リクエストを評価し、安全と判断したものは自動承認、危険の可能性があるものだけ確認を求める</td><td>日常の作業（確認を減らしつつ、リスクのある操作は監視）</td></tr>
+      <tr><td><span class="ui">Approve all</span><br><small>無条件承認</small></td><td>承認なしでツールを実行する。最も手軽だが、個々の操作を監視できない</td><td>隔離された環境で、範囲が明確に定義された作業</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="steps">
+    <li>実行中のセッションで、プロンプト欄の下のモード表示をクリックし、<span class="ui">Tool permissions</span> にカーソルを合わせて <span class="ui">Assisted</span> を選びます。</li>
+    <li>簡単な依頼（例：「テストを実行して結果を教えてください」）を送り、確認の頻度がどう変わるかを観察します。</li>
+  </ol>
+  <div class="callout warn"><span class="ttl">注意</span><code>/allow-all-tools</code>（別名 <code>/yolo</code>）はツールの自動承認をオンにします。元に戻すには <code>/reset-allowed-tools</code> でセッション単位の承認をクリアします。ローカルサンドボックスがオフのまま自動承認にすると、コマンドはあなたの権限でそのまま実行される点に注意してください。</div>
+  <h3>C. モデルと推論レベルを選ぶ</h3>
+  <ol class="steps">
+    <li>プロンプト欄の下に表示されている現在のモデルをクリックします。</li>
+    <li><span class="ui">Copilot Fusion</span> をオンにすると、Copilot がタスクごとにモデルを選び、必要に応じて複数のモデルを組み合わせます。レベルは <span class="ui">Fusion Standard</span>（日常のコーディング）、<span class="ui">Fusion High</span>（難しいタスク）、<span class="ui">Fusion Max</span>（最も高度なタスク）から選びます。</li>
+    <li>特定のモデルを使いたい場合は、Fusion をオフにして一覧から選びます。モデルによっては、推論レベル（effort）やコンテキストウィンドウのサイズも選べます。</li>
+    <li>応答にカーソルを合わせ、下に表示される情報アイコンから、その応答に使われたモデルを確認します。</li>
+  </ol>
+  <div class="callout"><span class="ttl">ポイント</span>
+    <ul>
+      <li>モデルの変更は、Copilot が待機中ならすぐに、作業中なら現在のターンが終わってから反映されます。選んだモデルは以後の新しいセッションの既定になりますが、他の既存セッションには影響しません。</li>
+      <li>推論レベルを上げると複雑な問題をじっくり考えますが、時間がかかる場合があります。</li>
+      <li>表示されるモデルは、Copilot プランと組織・エンタープライズの設定によって異なります。</li>
+    </ul>
+  </div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>Plan モードで計画を修正・承認して実行できた。ツール権限とモデルを切り替えられた。</div>
+</section>
+
+<section id="lab7">
+  <div class="sec-head"><span class="badge">LAB 7</span><h2>並列セッションを動かす</h2><span class="time">10 分</span></div>
+  <p class="goal"><b>ゴール</b>複数のセッションを同時に動かし、切り替えながら進捗を管理する</p>
+  <ol class="steps">
+    <li>セッション A を開始します（<span class="ui">New worktree</span>、<span class="ui">Interactive</span>）。
+      <div class="prompt"><div class="label">セッション A</div><pre>テストが不足している箇所を 1 つ見つけ、テストを追加して実行してください。</pre></div>
+    </li>
+    <li>A の完了を待たずに、セッション B を開始します（<span class="ui">New worktree</span>）。モードを <span class="ui">Autopilot</span> にするか、次のように <code>/autopilot</code> を付けて送信します。範囲が明確で低リスクな作業を選ぶのがコツです。
+      <div class="prompt"><div class="label">セッション B</div><pre>/autopilot このリポジトリの言語に合った、一般的な .gitignore を追加してください。</pre></div>
+    </li>
+    <li>サイドバーで A と B を行き来し、それぞれの進捗と <span class="ui">Changes</span> を確認します。</li>
+    <li>2 つのセッションが別々のブランチで動き、変更が互いに干渉していないことを確認します。</li>
+    <li>残したい変更は、Lab 5 と同じ手順でプルリクエストにします。</li>
+  </ol>
+  <div class="callout tip"><span class="ttl">応用（任意）</span>
+    <ul>
+      <li><b>Cloud で動かす</b>：Environment で <span class="ui">Cloud</span> を選ぶと、GitHub がホストする分離環境（クラウドサンドボックス）でセッションが動き、手元のマシンを使いません。GitHub Mobile など他の Copilot クライアントから進捗を追い、指示を出すこともできます。クラウドサンドボックスは使用量に応じて課金され、利用できるかどうかは組織のポリシーにも左右されます。</li>
+      <li><b>分岐させる</b>：<code>/fork</code> で現在のセッションを分岐し、<code>/merge-to-parent</code> で分岐側の作業を親セッションに戻せます。</li>
+      <li><b>まとめて並列化</b>：<code>/fleet</code> で、1 つのタスクに複数のエージェントを並列に投入できます。</li>
+    </ul>
+  </div>
+  <div class="callout"><span class="ttl">ポイント</span>実行環境（This computer／Cloud）はセッション開始時に決まり、後から変更できません。変えたい場合は新しいセッションを開始します。</div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>2 つのセッションを同時に動かし、サイドバーで切り替えられた。</div>
+</section>
+
+<section id="lab8">
+  <div class="sec-head"><span class="badge">LAB 8</span><h2>Issue から着手して Agent Merge で仕上げる</h2><span class="time">10 分</span></div>
+  <p class="goal"><b>ゴール</b>Issue を起点にセッションを開始し、Agent Merge でマージまで任せる</p>
+  <ol class="steps">
+    <li>練習用リポジトリに Issue を 1 件作成します。GitHub.com で作成するか、アプリのセッションでエージェントに作成を依頼します（その場合、エージェントは Issue の種類に応じてリポジトリの Issue テンプレートを選びます）。
+      <div class="prompt"><div class="label">Issue の例（コース B）</div><pre>タイトル：完了済みの ToDo を削除できるようにする
+本文：完了済みの項目をまとめて削除するコマンドを追加したい。テストも追加すること。</pre></div>
+      <p class="muted">コース A の方は、自分のリポジトリに合った小さな改善を Issue にしてください。</p>
+    </li>
+    <li>サイドバーの <span class="ui">Issues</span> をクリックし、作成した Issue を開きます。</li>
+    <li><span class="ui">New session</span> をクリックします。Issue のコンテキストが読み込まれた状態でセッションが作成されます。</li>
+    <li>モードを <span class="ui">Plan</span> にして依頼し、計画を確認・承認して実装させます。
+      <div class="prompt"><div class="label">プロンプト例</div><pre>この Issue を解決する計画を立ててください。実装後のプルリクエストの説明には「Closes #&lt;Issue 番号&gt;」を含めてください。</pre></div>
+    </li>
+    <li><span class="ui">Changes</span> を確認し、<span class="ui">Create PR</span> でプルリクエストを作成します。</li>
+    <li>アプリ上部の <span class="ui">Agent Merge</span> を有効にします。</li>
+    <li>プルリクエストがマージされ、Issue がクローズされたことを確認します。</li>
+  </ol>
+  <div class="callout"><span class="ttl">ポイント：Agent Merge とは</span>ワークスペースの Copilot セッションにプルリクエストを読ませ、マージを妨げている要因（失敗した GitHub Actions のワークフロー、マージコンフリクト、レビューコメント）を解消させ、GitHub がマージを許可した時点でマージします。バックグラウンドで動作し、アプリを再起動しても継続し、マージが完了すると自動でオフになります。</div>
+  <div class="callout tip"><span class="ttl">ヒント</span>プロンプト欄で <code>#</code> を入力すると Issue を参照できます。Issue の本文やコメントを毎回コピーする必要はありません。</div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>Issue → セッション → プルリクエスト → マージの流れを、アプリから離れずに完了できた。</div>
+</section>
+
+<section id="lab9">
+  <div class="sec-head"><span class="badge">LAB 9</span><h2>自分流にカスタマイズする</h2><span class="time">10 分</span></div>
+  <p class="goal"><b>ゴール</b>指示（Instructions）でエージェントの振る舞いをそろえ、スキルや MCP サーバーで能力を拡張する方法を知る</p>
+  <h3>A. 指示（Instructions）を設定する</h3>
+  <ol class="steps">
+    <li><b>全体の指示</b>：アプリの設定 → <span class="ui">Sessions</span> → 「Instructions」の <span class="ui">App instructions</span> を編集します。すべてのリポジトリとローカルフォルダーのセッションに適用されます。
+      <div class="prompt"><div class="label">App instructions の例</div><pre>- 説明、計画、レビューコメントは日本語で書く
+- 変更は小さく保ち、最後に変更点と理由を箇条書きでまとめる
+- テストを追加・更新したら、必ず実行して結果を報告する</pre></div>
+    </li>
+    <li><b>リポジトリごとの指示</b>：アプリの設定 → 「Repositories」でリポジトリをクリック → <span class="ui">Instructions</span> を編集します。そのリポジトリのすべてのセッションに適用されます。</li>
+    <li>（任意）リポジトリのセッションで <code>/init</code> を実行すると、リポジトリの指示を生成・改善できます。</li>
+    <li>新しいセッションで簡単な依頼をし、指示が反映されているか確認します。</li>
+  </ol>
+  <h3>B. スキル・MCP サーバー・プラグインを追加する</h3>
+  <ol class="steps">
+    <li><span class="ui">Customize</span> → <span class="ui">Skills</span> を開き、使えるスキルを確認します。リポジトリや Copilot CLI に設定済みのスキルは自動的に利用でき、セッション中は <code>/skills reload</code> で再読み込みできます。</li>
+    <li><span class="ui">Customize</span> → <span class="ui">MCP</span> を開き、おすすめやトレンドのサーバー、カテゴリから探して、画面の指示に従ってインストールします。インストール済みのサーバーは <span class="ui">Installed</span> で管理します。</li>
+    <li>（任意）外部サービスとの接続（Copilot connectors、パブリックプレビュー）：MCP の一覧で <span class="ui">GitHub verified</span> フィルターを選び、対象サービスの <span class="ui">Connect</span> から接続します。MCP サーバーの設定と認証は GitHub が代行します。</li>
+    <li>（任意）カスタムエージェントは、プロンプト欄のエージェントピッカーか <code>/agent</code> で選びます。プラグインは <span class="ui">Customize</span> で検索して <span class="ui">Install</span> します。</li>
+  </ol>
+  <div class="callout warn"><span class="ttl">注意</span>
+    <ul>
+      <li>MCP サーバーは外部のツールやデータにアクセスします。提供元が信頼できるものだけを追加してください。</li>
+      <li>組織・エンタープライズの管理設定が優先されます。必須のプラグインはオフにできず、ブロックされたプラグインはオンにできません。connectors の利用に、管理者によるポリシーの変更が必要な場合もあります。</li>
+    </ul>
+  </div>
+  <div class="callout check"><span class="ttl">確認ポイント</span>App instructions の内容が、新しいセッションの応答に反映された。</div>
+</section>
+
+<section id="lab10">
+  <div class="sec-head"><span class="badge opt">LAB 10 ｜ オプション</span><h2>Automations で定型作業を自動化する</h2><span class="time">10 分</span></div>
+  <p class="goal"><b>ゴール</b>繰り返しの作業をオートメーションとして保存し、手動で実行してみる</p>
+  <p>Automations は、繰り返し行うエージェント作業を保存し、スケジュール、リポジトリのイベント、またはオンデマンドで実行する機能です。手元の環境で動く<b>ローカル</b>と、クラウド環境で動く<b>クラウド</b>の 2 種類があります。本ハンズオンではローカルで試します。</p>
+  <ol class="steps">
+    <li>サイドバーの <span class="ui">Automations</span> を開き、右上の <span class="ui">Create automation</span> をクリックします。</li>
+    <li><span class="ui">Create manually</span> をクリックし、名前を入力します（例：「朝の PR チェック」）。</li>
+    <li><span class="ui">Trigger</span> を選び、表示される追加項目を入力します。選べるトリガーはローカルとクラウドで異なります。</li>
+    <li>プロンプト欄に、実行のたびに行わせたい作業を書きます。
+      <div class="prompt"><div class="label">プロンプト例</div><pre>このリポジトリのオープンなプルリクエストを一覧にし、それぞれのレビュー状況と CI の状態を要約してください。</pre></div>
+    </li>
+    <li>プロンプト欄の下でモデル、推論レベル、エージェントを選び、実行するリポジトリ（またはローカルフォルダー）を選びます。</li>
+    <li><span class="ui">Create</span> の横のドロップダウンから <span class="ui">Create and run</span> を選び、保存と同時にテスト実行します。</li>
+    <li>以後は、Automations 画面のカードにある再生ボタンで、いつでも手動実行できます。カードには名前、スケジュール、対象リポジトリ、前回の実行結果が表示されます。</li>
+  </ol>
+  <div class="callout warn"><span class="ttl">注意：クラウドで実行する場合</span>
+    <ul>
+      <li><span class="ui">Run in the cloud</span> を有効にすると、PC の電源が切れていても実行されます。リポジトリで Copilot cloud agent が有効になっていることなどが前提で、Business／Enterprise では管理者によるポリシー設定が必要です。</li>
+      <li>クラウドオートメーションのセッション（プロンプトとログ）は、個人用でもリポジトリの読み取り権限を持つ全員が閲覧できます。プロンプトにシークレットや機密情報を書かないでください。</li>
+      <li>種類は <b>Personal</b>（自分だけに表示。AI クレジットは自分に課金され、GitHub 上の操作は自分の ID で実行）と <b>Shared</b>（リポジトリにアクセスできる全員に表示。リポジトリを所有する組織またはユーザーに課金され、Copilot の ID で実行）があり、作成後は変更できません。</li>
+      <li>AI クレジットの上限を、1 回あたり（最小 30）、日次、週次、月次で設定できます（クラウドのみ）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lab11">
+  <div class="sec-head"><span class="badge opt">LAB 11 ｜ オプション</span><h2>Projects で目標単位に作業を任せる</h2><span class="time">10 分</span></div>
+  <p class="goal"><b>ゴール</b>目標を与えて、作業の段取りと進行を Copilot に任せる（パブリックプレビュー）</p>
+  <p>特定のリポジトリでの単発のタスクならセッションを直接開始し、より大きな目標に向けて Copilot に作業を調整させたいときは Projects を使います。リポジトリを伴わない作業にも使えます。</p>
+  <ol class="steps">
+    <li>サイドバーの <span class="ui">Projects</span> の横の <span class="ui">＋</span> をクリックし、<span class="ui">New project</span> ページを開きます。</li>
+    <li>（任意）「Which repositories should this Project use?」で練習用リポジトリを選び、<span class="ui">Add repositories</span> をクリックします。</li>
+    <li>（任意）右パネル上部の <span class="ui">Library</span> タブ → <span class="ui">Add</span> → <span class="ui">Add file…</span> で、仕様書やフィードバックなどの資料を追加します。</li>
+    <li>目的と最初のタスクを、期待する結果と制約も含めて送信します。
+      <div class="prompt"><div class="label">プロンプト例</div><pre>このプロジェクトでは、練習用リポジトリの改善点を洗い出したいです。
+まず README とコードを読み、改善候補をテーマ別に整理し、優先順位の案と理由を示してください。
+コードは変更しないでください。</pre></div>
+    </li>
+    <li>右パネルの <span class="ui">Overview</span> で、状態別（Needs input／Open／Working／Done）に進捗を確認します。個別のセッションを開き、<span class="ui">Steer this session</span> から追加の指示を送れます。</li>
+    <li>定期的な作業は、プロジェクトの会話で依頼します（例：「毎週月曜 9 時（ローカル時間）に、Library のフィードバックをテーマ別に要約してください」）。スケジュールと次回の実行時刻は <span class="ui">Automations</span> タブで確認でき、<span class="ui">Pause</span>、<span class="ui">Edit schedule…</span>、<span class="ui">Delete…</span> で管理できます。</li>
+  </ol>
+</section>
+
+<section id="commands">
+  <div class="sec-head"><span class="badge">REFERENCE</span><h2>スラッシュコマンド早見表</h2></div>
+  <p>プロンプト欄で <code>/</code> を入力するとコマンドピッカーが開き、続けて入力すると絞り込めます。使えるコマンドは状況（セッション開始の前後など）によって変わり、今後も追加・変更される可能性があります。最新の一覧はアプリで <code>/</code> を入力して確認してください。</p>
+  <div class="tbl"><table class="cmd">
+    <thead><tr><th>コマンド</th><th>できること</th><th>利用条件</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">モードとモデル</td></tr>
+      <tr><td><code>/interactive [PROMPT]</code></td><td>Interactive モードに切り替え（プロンプトを付けるとそのまま開始）</td><td>—</td></tr>
+      <tr><td><code>/plan [PROMPT]</code></td><td>Plan モードに切り替え</td><td>—</td></tr>
+      <tr><td><code>/autopilot [PROMPT]</code></td><td>Autopilot モードに切り替え</td><td>—</td></tr>
+      <tr><td><code>/model</code>、<code>/models [MODEL]</code></td><td>モデル選択を開く、または名前や ID でモデルを指定</td><td>—</td></tr>
+      <tr class="grp"><td colspan="3">レビューとプルリクエスト</td></tr>
+      <tr><td><code>/review</code></td><td>現在のセッションの変更をレビュー</td><td>アクティブなセッション</td></tr>
+      <tr><td><code>/security-review</code></td><td>現在の差分に対する、セキュリティ重視のレビュー（プレビュー）</td><td>変更のあるセッション</td></tr>
+      <tr><td><code>/rubber-duck [PROMPT]</code></td><td>セッションで使っているものとは別のモデルに、方針や実装を批評してもらう</td><td>—</td></tr>
+      <tr><td><code>/pr-open</code></td><td>現在のセッションの変更からプルリクエストを作成</td><td>変更のあるセッション</td></tr>
+      <tr><td><code>/pr-fix-checks</code></td><td>失敗しているチェックへの対応を実行</td><td>チェックが失敗しているオープンな PR</td></tr>
+      <tr><td><code>/pr-resolve-comments</code></td><td>未解決のレビューコメントへの対応を実行</td><td>未解決のコメントがあるオープンな PR</td></tr>
+      <tr><td><code>/pr-merge</code></td><td>現在のプルリクエストをマージ</td><td>マージ可能な PR</td></tr>
+      <tr class="grp"><td colspan="3">セッションの管理</td></tr>
+      <tr><td><code>/rename</code></td><td>現在のチャットまたはセッションの名前を変更</td><td>アクティブなセッション</td></tr>
+      <tr><td><code>/fork</code></td><td>最新のターンの時点でセッションを分岐</td><td>アクティブなセッション</td></tr>
+      <tr><td><code>/merge-to-parent</code></td><td>分岐したセッションの作業を親セッションに統合</td><td>分岐したセッション</td></tr>
+      <tr><td><code>/compact</code></td><td>会話の前半を要約し、トークンの圧迫を軽減</td><td>アクティブなセッション</td></tr>
+      <tr><td><code>/context</code></td><td>現在のセッションのコンテキスト使用状況を表示</td><td>—</td></tr>
+      <tr><td><code>/clear</code>、<code>/reset</code></td><td>トランスクリプトをクリアし、新しいセッションを開始</td><td>アクティブなセッション</td></tr>
+      <tr><td><code>/restart-session</code></td><td>履歴を保ったままセッションを再起動</td><td>アクティブなセッション</td></tr>
+      <tr><td><code>/terminal [COMMAND]</code></td><td>右パネルに新しいターミナルを開く（コマンドの実行も可）</td><td>アクティブなセッション</td></tr>
+      <tr class="grp"><td colspan="3">カスタマイズと振り返り</td></tr>
+      <tr><td><code>/init</code></td><td>リポジトリの指示を生成・改善</td><td>リポジトリ</td></tr>
+      <tr><td><code>/skills</code></td><td>スキルを管理（<code>/skills reload</code> で再読み込み）</td><td>—</td></tr>
+      <tr><td><code>/agent</code></td><td>セッションで使うカスタムエージェントを選択</td><td>—</td></tr>
+      <tr><td><code>/chronicle standup</code></td><td>直近 1 日の作業を要約</td><td>—</td></tr>
+      <tr><td><code>/chronicle cost-tips</code></td><td>トークン使用量とコストを減らすための提案</td><td>—</td></tr>
+      <tr><td><code>/usage</code></td><td>プランの使用量とレート制限の詳細を表示</td><td>—</td></tr>
+      <tr><td><code>/collect-debug-logs</code></td><td>デバッグログのアーカイブを作成（シークレット gist としてのアップロードも可）</td><td>アクティブなセッション</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tips">
+  <div class="sec-head"><span class="badge">BEST PRACTICES</span><h2>上手に使うコツ</h2></div>
+  <div class="facts">
+    <div class="fact"><h4>作業の段階でモードを選ぶ</h4><p>Plan で範囲と方針を確認し、Interactive で細かく舵取りし、内容が明確になったら Autopilot に任せる。</p></div>
+    <div class="fact"><h4>難易度でモデルを選ぶ</h4><p>単純な変更には軽量なモデル、複雑なデバッグや設計判断、多段階のタスクには高性能なモデル。</p></div>
+    <div class="fact"><h4>まず Chats でスコープを固める</h4><p>セッションを開く前に要件を明確にして、手戻りを減らす。</p></div>
+    <div class="fact"><h4>タスクが変わったら新しいセッション</h4><p>無関係な履歴を持ち込まず、コンテキストを絞る。</p></div>
+    <div class="fact"><h4>使い方を定期的に振り返る</h4><p><code>/chronicle cost-tips</code> でコストのかかるパターンを見つけ、<code>/usage</code> で使用量を確認する。</p></div>
+    <div class="fact"><h4>目的・期待する結果・制約を書く</h4><p>何をしたいか、どうなれば完了か、触ってはいけない範囲はどこかを明示すると、結果が安定します。</p></div>
+  </div>
+  <div class="callout"><span class="ttl">知っておきたい仕様</span>
+    <ul>
+      <li>Copilot Business／Enterprise では、エンタープライズ・組織・リポジトリで設定したコンテンツ除外ポリシーが適用され、除外されたファイルはコンテキストに使われません。</li>
+      <li>「Suggestions matching public code」ポリシーを Block にしていても、公開コードと一致または酷似するコードが生成される可能性があります。</li>
+      <li>設定の <span class="ui">Voice dictation</span> タブでショートカットとローカルの文字起こしモデルを設定すると、音声でプロンプトを入力できます。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="troubleshooting">
+  <div class="sec-head"><span class="badge">FAQ</span><h2>困ったときは</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>症状</th><th>確認・対処</th></tr></thead>
+    <tbody>
+      <tr><td>サインインしても利用できない（Business／Enterprise）</td><td>組織・エンタープライズで「GitHub Copilot app」ポリシーが有効か、管理者に確認します（既定で有効。Copilot CLI のポリシーとは別）。</td></tr>
+      <tr><td>使いたいモデルが表示されない</td><td>使えるモデルは、プランと組織・エンタープライズの設定で決まります。ローカルにインストールしたモデルは、ローカルセッションでのみ表示されます。</td></tr>
+      <tr><td>リポジトリが候補に出てこない</td><td><span class="ui">Clone repository</span> で Git の URL から追加するか、クローン済みのフォルダーを <span class="ui">Open local folder</span> で開きます。GHES のリポジトリは、クラウドのアカウントでサインインした後に GHES のアカウントを追加します。</td></tr>
+      <tr><td>Environment に Cloud が出ない</td><td>組織のポリシーや提供状況を確認します。クラウドサンドボックスは使用量に応じて課金されます。</td></tr>
+      <tr><td>WSL のディストリビューションを選べない</td><td>WSL 内で <code>gh auth login</code> を実行し（Windows 側のサインインとは別）、設定の <span class="ui">Environments</span> でディストリビューションを <span class="ui">Connect</span> してからリポジトリを追加します。<span class="ui">Environments</span> が表示されない場合は、設定の <span class="ui">Experimental</span> で <span class="ui">WSL hosts</span> を有効にします。</td></tr>
+      <tr><td>会話が長くなり、応答が遅い・ずれる</td><td><code>/context</code> で使用状況を確認し、<code>/compact</code> で要約します。タスクが変わったら新しいセッションを開始します。</td></tr>
+      <tr><td>承認の確認が多すぎる</td><td>ツール権限を <span class="ui">Assisted</span> にします。既定値は設定の <span class="ui">Sessions</span> → <span class="ui">Tool permissions</span> で変更できます。</td></tr>
+      <tr><td>不具合を報告したい</td><td>アプリ左下のフィードバックアイコン、または <a href="https://github.com/github/app">github/app</a> の Issues から報告します。アプリのバージョン、OS、再現手順、<code>/collect-debug-logs</code> で取得したログを添えます（ログには機密情報が含まれる可能性があるため、共有前に確認してください）。</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="cleanup">
+  <div class="sec-head"><span class="badge">WRAP-UP</span><h2>後片付けと振り返り</h2></div>
+  <ol class="steps">
+    <li>アプリの設定 → <span class="ui">Sessions</span> → <span class="ui">Manage sessions</span> で、ハンズオンで作成したセッションやチャットを検索・選択し、アーカイブまたは削除します。作業ファイルとチャット履歴が使っているディスク容量も確認できます。</li>
+    <li>不要になったオートメーションや、Projects の定期タスクを停止・削除します。</li>
+    <li>残っている練習用のプルリクエストやブランチを、クローズ・削除します。</li>
+    <li>練習用リポジトリが不要であれば、GitHub のリポジトリ設定から削除します。</li>
+  </ol>
+  <h3>振り返り</h3>
+  <ul class="check">
+    <li>Chats でスコープを固めてから、セッションで実装に入れた</li>
+    <li>Interactive、Plan、Autopilot の違いを説明できる</li>
+    <li>ツール権限の 3 段階と、それぞれの使いどころを説明できる</li>
+    <li>Issue → セッション → プルリクエスト → マージを、アプリ内で完結できた</li>
+    <li>App instructions で自分の流儀を反映できた</li>
+  </ul>
+</section>
+
+<section id="instructor">
+  <div class="sec-head"><span class="badge">FOR INSTRUCTORS</span><h2>講師向け 事前チェックリスト</h2></div>
+  <ul class="check">
+    <li>参加者全員が Copilot を使える（Copilot Free を含むすべてのプランで利用可。プランがない場合は自前のモデルプロバイダー）</li>
+    <li>Business／Enterprise の場合、「GitHub Copilot app」ポリシーが有効になっている（既定で有効。Copilot CLI のポリシーとは別）</li>
+    <li>参加者の PC に Git がインストールされ、アプリをインストールする権限がある</li>
+    <li>参加者が練習用リポジトリを作成できる（またはテンプレートリポジトリを用意した）</li>
+    <li>ハンズオンで使うモデルが、組織の設定で許可されている</li>
+    <li>Lab 10 をクラウドで試す場合は、Copilot cloud agent のポリシーと、リポジトリでの cloud agent と automations の利用が許可されている</li>
+    <li>社内ネットワーク（プロキシなど）からダウンロードとサインインができることを、事前に 1 台で通しリハーサルした</li>
+    <li>AI クレジットを消費することと、<code>/usage</code> での確認方法を、冒頭で参加者に伝える</li>
+  </ul>
+</section>
+
+<section id="references">
+  <div class="sec-head"><span class="badge">LINKS</span><h2>参考リンク（GitHub 公式）</h2></div>
+  <ul class="refs">
+    <li><a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app">GitHub Copilot app（概要）</a><span class="url">https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app</span></li>
+    <li><a href="https://docs.github.com/en/copilot/get-started/quickstart-copilot-app">Getting started with the GitHub Copilot app（クイックスタート）</a><span class="url">https://docs.github.com/en/copilot/get-started/quickstart-copilot-app</span></li>
+    <li><a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions">Working with agent sessions in the GitHub Copilot app（エージェントセッション）</a><span class="url">https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions</span></li>
+    <li><a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/choose-a-model">Choosing a model in the Copilot app（モデルの選択）</a><span class="url">https://docs.github.com/en/copilot/how-tos/github-copilot-app/choose-a-model</span></li>
+    <li><a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/managing-issues-and-pull-requests">Managing issues and pull requests with the GitHub Copilot app（Issue とプルリクエスト）</a><span class="url">https://docs.github.com/en/copilot/how-tos/github-copilot-app/managing-issues-and-pull-requests</span></li>
+    <li><a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app">Customizing the GitHub Copilot app（カスタマイズ）</a><span class="url">https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app</span></li>
+    <li><a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/using-automations">Using automations in the GitHub Copilot app（Automations）</a><span class="url">https://docs.github.com/en/copilot/how-tos/github-copilot-app/using-automations</span></li>
+    <li><a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects">Working with projects in the GitHub Copilot app（Projects）</a><span class="url">https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects</span></li>
+    <li><a href="https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands">Slash commands for the GitHub Copilot app（スラッシュコマンド）</a><span class="url">https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands</span></li>
+    <li><a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes">About cloud and local sandboxes for GitHub Copilot（サンドボックス）</a><span class="url">https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes</span></li>
+    <li><a href="https://github.com/features/ai/github-app">GitHub Copilot app ダウンロードページ</a><span class="url">https://github.com/features/ai/github-app</span></li>
+    <li><a href="https://github.com/github/app">github/app（リリース、changelog、Issue）</a><span class="url">https://github.com/github/app</span></li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <p>本資料は、2026 年 12 月 7 日時点で公開されている GitHub Docs と github/app リポジトリの情報をもとに作成しています。パブリックプレビューの機能を含み、画面の表記、挙動、提供条件は予告なく変更される場合があります。画面イメージは説明用の模式図です。</p>
+</footer>
+
+</div>
+</body>
+</html>

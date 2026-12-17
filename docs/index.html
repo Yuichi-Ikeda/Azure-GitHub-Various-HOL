@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="GitHub Copilot app、Azure Logic Apps 自律エージェント ワークフロー、Microsoft Agent Framework × Foundry Hosted Agent を実践的に学べるハンズオン資料集ポータルです。">
+<meta name="description" content="GitHub Copilot app、Azure Logic Apps 自律エージェント ワークフロー、Microsoft Agent Framework × Foundry Hosted Agent、Foundry IQ を実践的に学べるハンズオン資料集ポータルです。">
 <title>Azure &amp; GitHub ハンズオン資料集｜Hands-on Labs Portal</title>
 <style>
 :root {
@@ -181,7 +181,7 @@ code {
 /* Cards Grid */
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   align-items: stretch;
 }
@@ -201,7 +201,7 @@ code {
   border-color: var(--accent);
 }
 .card.t-github { border-block-start: 4px solid var(--purple); }
-.card.t-logicapps { border-block-start: 4px solid var(--accent); }
+.card.t-logicapps, .card.t-foundry-iq { border-block-start: 4px solid var(--accent); }
 .card.t-maf { border-block-start: 4px solid var(--teal); }
 
 .card-meta {
@@ -436,10 +436,10 @@ footer {
   <header class="hero">
     <p class="eyebrow">Hands-on Labs Portal</p>
     <h1>Azure &amp; GitHub ハンズオン資料集</h1>
-    <p class="lead">AI 開発エージェントによるソフトウェア開発から、ローコード業務ワークフロー連携、Python コードファーストでのマルチエージェント構築まで、手を動かしながら体系的に学べるハンズオンガイド一覧です。</p>
+    <p class="lead">AI 開発エージェントによるソフトウェア開発から、ローコード業務ワークフロー連携、Python コードファーストでのマルチエージェント構築、Foundry IQ による多言語の Agentic 検索まで、手を動かしながら体系的に学べるハンズオンガイド一覧です。</p>
     <div class="hero-bar">
       <ul class="hero-chips">
-        <li>全 3 コース</li>
+        <li>全 4 コース</li>
         <li>単体 HTML・ブラウザ閲覧対応</li>
         <li>ライト／ダークモード自動切替</li>
       </ul>
@@ -569,6 +569,43 @@ footer {
           <a class="btn-open" href="./MAF_Hosted_Agent_Handson.html">資料を開く →</a>
         </div>
       </article>
+
+      <!-- Card 4: Foundry IQ Agentic Retrieval -->
+      <article class="card t-foundry-iq">
+        <div class="card-meta">
+          <span class="badge blue">Azure × 多言語ナレッジ検索</span>
+          <span class="duration">約 90〜120 分</span>
+        </div>
+        <h3><a href="./FoundryIQ_AgenticRetrieval_Handson.html">Foundry IQ ハンズオンラボ｜日本語ハイブリッド × 英語キーワードの Agentic 検索</a></h3>
+        <p class="card-desc">日本語文書のハイブリッド検索と英語文書のキーワード検索を 1 つのナレッジベースにまとめ、<code>gpt-6-luna</code> によるクエリ計画と回答生成を使った Agentic 検索を体験します。</p>
+        <ul class="tech-tags" aria-label="主な技術要素">
+          <li>Foundry IQ</li>
+          <li>Azure AI Search</li>
+          <li>Azure Blob Storage</li>
+          <li>gpt-6-luna</li>
+        </ul>
+        <div class="card-box">
+          <h4>主な目次・演習ステップ</h4>
+          <ol>
+            <li><a href="./FoundryIQ_AgenticRetrieval_Handson.html#lab0">事前準備・Azure リソースの作成（Lab 0〜1）</a></li>
+            <li><a href="./FoundryIQ_AgenticRetrieval_Handson.html#lab2">文書の配置・日英のナレッジソースの作成（Lab 2〜4）</a></li>
+            <li><a href="./FoundryIQ_AgenticRetrieval_Handson.html#lab5">ナレッジベースの作成・Agentic 検索（Lab 5〜6）</a></li>
+            <li><a href="./FoundryIQ_AgenticRetrieval_Handson.html#lab7">Foundry エージェントから利用（Lab 7・任意）</a></li>
+          </ol>
+        </div>
+        <details class="prereq">
+          <summary>対象者・必要なものを確認</summary>
+          <ul>
+            <li><strong>所要時間</strong>：約 90〜120 分</li>
+            <li><strong>対象</strong>：Azure で多言語のナレッジ検索を構築したいエンジニア</li>
+            <li><strong>必要なもの</strong>：Azure サブスクリプション（リソース作成・RBAC ロール割り当て権限）、Japan East の <code>gpt-6-luna</code> と <code>text-embedding-3-large</code> のクォータ、Azure Cloud Shell（Bash）</li>
+          </ul>
+        </details>
+        <div class="card-foot">
+          <span class="updated">基準日：2026/12/17</span>
+          <a class="btn-open" href="./FoundryIQ_AgenticRetrieval_Handson.html">資料を開く →</a>
+        </div>
+      </article>
     </div>
 
     <div class="sec-title">
@@ -609,6 +646,13 @@ footer {
               <td>コードファースト（Python 3.13 / CLI デプロイ）</td>
               <td>Microsoft Agent Framework、Foundry Hosted Agents、Azure Developer CLI (<code>azd</code>)</td>
               <td>約 3 時間</td>
+            </tr>
+            <tr>
+              <td><strong><a href="./FoundryIQ_AgenticRetrieval_Handson.html">4. Foundry IQ ハンズオンラボ</a></strong></td>
+              <td>日英のナレッジソースを統合した Agentic 検索と回答生成</td>
+              <td>CLI（Azure Cloud Shell / Search Service REST API）</td>
+              <td>Foundry IQ、Azure AI Search、Azure Blob Storage、Azure OpenAI (<code>gpt-6-luna</code>)</td>
+              <td>約 90〜120 分</td>
             </tr>
           </tbody>
         </table>

@@ -14,6 +14,7 @@ Azure および GitHub の AI エージェント・ワークフロー活用を�
 | **1** | **GitHub Copilot app ハンズオン｜基本操作編** | **AI 開発エージェント**<br>GitHub Copilot app / Git / PR / MCP | Git・GitHub の基本操作がわかる開発者・テックリード | 約 120 分<br>（+任意 20 分） | [Web で開く](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/GitHub-Copilot-App-Handson.html)<br>[ソース](./docs/GitHub-Copilot-App-Handson.html) |
 | **2** | **Logic Apps 自律エージェント ワークフロー × Microsoft Foundry** | **ローコード業務連携**<br>Azure Logic Apps (Standard) / Microsoft Foundry (`gpt-6-luna`) | Azure での業務自動化・AI エージェント連携を学びたいエンジニア | 約 100 分<br>（+準備 10 分） | [Web で開く](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/LogicApps_AgentWorkflow_Handson.html)<br>[ソース](./docs/LogicApps_AgentWorkflow_Handson.html) |
 | **3** | **Microsoft Agent Framework ハンズオン — Foundry Hosted Agent の作成とオーケストレーション** | **コードファースト (Python)**<br>Microsoft Agent Framework / Foundry Hosted Agent / `azd` | Python 開発者・ソリューション アーキテクト | 約 3 時間 | [Web で開く](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/MAF_Hosted_Agent_Handson.html)<br>[ソース](./docs/MAF_Hosted_Agent_Handson.html) |
+| **4** | **Foundry IQ ハンズオンラボ｜日本語ハイブリッド × 英語キーワードの Agentic 検索** | **多言語のナレッジ検索**<br>Foundry IQ / Azure AI Search / `gpt-6-luna` | Azure で多言語のナレッジ検索を構築したいエンジニア | 約 90〜120 分 | [Web で開く](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/FoundryIQ_AgenticRetrieval_Handson.html)<br>[ソース](./docs/FoundryIQ_AgenticRetrieval_Handson.html) |
 
 ---
 
@@ -94,6 +95,32 @@ Azure および GitHub の AI エージェント・ワークフロー活用を�
 
 ---
 
+### 4. Foundry IQ ハンズオンラボ｜日本語ハイブリッド × 英語キーワードの Agentic 検索
+
+- **公開 URL**: <https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/FoundryIQ_AgenticRetrieval_Handson.html>
+- **ソースファイル**: [docs/FoundryIQ_AgenticRetrieval_Handson.html](./docs/FoundryIQ_AgenticRetrieval_Handson.html)
+- **所要時間**: 約 90〜120 分
+- **情報の基準日**: 2026 年 12 月 17 日
+
+**概要**
+
+Azure Blob Storage に置いた日本語の業務文書はハイブリッド検索、英語の業務文書はキーワード検索のみでインデックス化し、2 つのナレッジソースを **Foundry IQ** の 1 つのナレッジベースにまとめます。`gpt-6-luna` によるクエリ計画と回答生成を使った **Agentic 検索**を体験します。
+
+**必要なもの**
+- Azure サブスクリプション（リソース作成と RBAC ロール割り当て権限）
+- Japan East の `gpt-6-luna`（Global Standard）と `text-embedding-3-large` のクォータ
+- Azure Cloud Shell（Bash）
+
+**主な構成**
+1. [このラボで作るもの](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/FoundryIQ_AgenticRetrieval_Handson.html#overview)
+2. [Lab 0〜1：Cloud Shell の準備と Azure リソースの作成](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/FoundryIQ_AgenticRetrieval_Handson.html#lab0)
+3. [Lab 2〜4：業務文書の配置と日英のナレッジソースの作成](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/FoundryIQ_AgenticRetrieval_Handson.html#lab2)
+4. [Lab 5〜6：ナレッジベースの作成と Agentic 検索](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/FoundryIQ_AgenticRetrieval_Handson.html#lab5)
+5. [Lab 7：Foundry エージェントから利用（任意）](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/FoundryIQ_AgenticRetrieval_Handson.html#lab7)
+6. [後片付け](https://yuichi-ikeda.github.io/Azure-GitHub-Various-HOL/FoundryIQ_AgenticRetrieval_Handson.html#cleanup)
+
+---
+
 ## 📁 リポジトリ構成
 
 ```text
@@ -103,7 +130,8 @@ Azure および GitHub の AI エージェント・ワークフロー活用を�
     ├── index.html                              # GitHub Pages トップページ（ハンズオン一覧ポータル）
     ├── GitHub-Copilot-App-Handson.html         # 1. GitHub Copilot app ハンズオン｜基本操作編
     ├── LogicApps_AgentWorkflow_Handson.html    # 2. Logic Apps 自律エージェント ワークフロー × Microsoft Foundry
-    └── MAF_Hosted_Agent_Handson.html           # 3. Microsoft Agent Framework × Foundry Hosted Agent (Python)
+    ├── MAF_Hosted_Agent_Handson.html           # 3. Microsoft Agent Framework × Foundry Hosted Agent (Python)
+    └── FoundryIQ_AgenticRetrieval_Handson.html # 4. Foundry IQ ハンズオンラボ
 ```
 
 ---
